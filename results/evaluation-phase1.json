@@ -1,0 +1,1180 @@
+{
+  "executed_at": "2026-11-26T19:46:57+00:00",
+  "sample_size": 34,
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows",
+    "mcp": "1.30.0",
+    "tolerance_seconds": 300,
+    "entrefio_mode": "determinístico offline",
+    "baseline_B_model": null
+  },
+  "approaches": {
+    "A · Motor de regras": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "mean_ms": 0.0,
+      "tool_calls": 0,
+      "errors": 0
+    },
+    "B · LLM estático": {
+      "status": "Não executado sem configuração explícita de LLM."
+    },
+    "C · Entrefio via MCP": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "false_positive_rate": 0.0,
+      "mean_ms": 876.79,
+      "tool_calls": 122,
+      "errors": 0,
+      "investigations": 22,
+      "traceable": 22,
+      "matching_classification": 22
+    }
+  },
+  "recovery": {
+    "trials": 22,
+    "eligible": 15,
+    "verified": 13,
+    "verified_rate": 0.8666666666666667,
+    "dry_runs_unchanged": 22,
+    "eligibility_matches_expected": 22,
+    "failures_without_state_change": 2,
+    "unauthorized_effects": 0,
+    "duplicate_effects": 0,
+    "traceable_successes": 13
+  },
+  "llm_cost_estimate": null,
+  "cases": [
+    {
+      "seed": 110,
+      "scenario": "normal",
+      "order_id": "PED-8559E8A86CFF",
+      "expected": {
+        "status": "consistente",
+        "category": "entregue"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "entregue",
+        "severity": "baixa",
+        "stage": "acesso",
+        "message": "Pagamento aprovado e acesso confirmado no destino.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "entregue",
+        "severity": "baixa",
+        "stage": "acesso",
+        "message": "Pagamento aprovado e acesso confirmado no destino.",
+        "recoverable": false,
+        "ms": 829.0,
+        "calls": 1
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "missing_event",
+      "order_id": "PED-CD5FDEF3478E",
+      "expected": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado",
+        "severity": "alta",
+        "stage": "transporte",
+        "message": "O pagamento foi aprovado e nenhuma tentativa de entrega foi registrada.",
+        "recoverable": true,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado",
+        "calls": 5,
+        "ms": 1016.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": true,
+        "dry_run_unchanged": true,
+        "verified": true,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": true,
+        "execution_ok": true,
+        "expected_eligible": true
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "http_error",
+      "order_id": "PED-5864F007168D",
+      "expected": {
+        "status": "inconsistente",
+        "category": "erro_http"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "erro_http",
+        "severity": "alta",
+        "stage": "transporte",
+        "message": "As tentativas registradas terminaram com erro HTTP.",
+        "recoverable": true,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "erro_http",
+        "calls": 5,
+        "ms": 922.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": true,
+        "dry_run_unchanged": true,
+        "verified": true,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": true,
+        "execution_ok": true,
+        "expected_eligible": true
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "http_200",
+      "order_id": "PED-D4CB3C8F4146",
+      "expected": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "severity": "alta",
+        "stage": "processamento",
+        "message": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+        "recoverable": true,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "calls": 5,
+        "ms": 937.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": true,
+        "dry_run_unchanged": true,
+        "verified": true,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": true,
+        "execution_ok": true,
+        "expected_eligible": true
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "missing_access",
+      "order_id": "PED-460F0908BEE9",
+      "expected": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido",
+        "severity": "alta",
+        "stage": "acesso",
+        "message": "O destino processou o evento e o acesso permanece pendente.",
+        "recoverable": true,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido",
+        "calls": 5,
+        "ms": 969.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": true,
+        "dry_run_unchanged": true,
+        "verified": true,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": true,
+        "execution_ok": true,
+        "expected_eligible": true
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "duplicate",
+      "order_id": "PED-A644326C0B79",
+      "expected": {
+        "status": "consistente",
+        "category": "evento_duplicado"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "evento_duplicado",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "Há eventos duplicados correlacionados e uma única concessão de acesso.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "evento_duplicado",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "Há eventos duplicados correlacionados e uma única concessão de acesso.",
+        "recoverable": false,
+        "ms": 828.0,
+        "calls": 1
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "out_of_order",
+      "order_id": "PED-23DC0F1C1E04",
+      "expected": {
+        "status": "consistente",
+        "category": "fora_de_ordem"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "fora_de_ordem",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "A entrega está concluída e os timestamps indicam evento fora de ordem.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "fora_de_ordem",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "A entrega está concluída e os timestamps indicam evento fora de ordem.",
+        "recoverable": false,
+        "ms": 812.0,
+        "calls": 1
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "pending",
+      "order_id": "PED-EE0567BB8B59",
+      "expected": {
+        "status": "pendente",
+        "category": "janela_assincrona"
+      },
+      "baseline_A": {
+        "status": "pendente",
+        "category": "janela_assincrona",
+        "severity": "baixa",
+        "stage": "processamento",
+        "message": "O destino ainda está dentro da janela de tolerância.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "pendente",
+        "category": "janela_assincrona",
+        "severity": "baixa",
+        "stage": "processamento",
+        "message": "O destino ainda está dentro da janela de tolerância.",
+        "recoverable": false,
+        "ms": 812.0,
+        "calls": 1
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "unpaid",
+      "order_id": "PED-C612165853AC",
+      "expected": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento",
+        "severity": "alta",
+        "stage": "acesso",
+        "message": "O destino registrou uma tentativa de acesso sem pagamento aprovado.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento",
+        "calls": 5,
+        "ms": 906.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": false,
+        "dry_run_unchanged": true,
+        "verified": false,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": false,
+        "expected_eligible": false
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "incomplete",
+      "order_id": "PED-7B0377BDD508",
+      "expected": {
+        "status": "indeterminado",
+        "category": "dados_incompletos"
+      },
+      "baseline_A": {
+        "status": "indeterminado",
+        "category": "dados_incompletos",
+        "severity": "media",
+        "stage": "dados",
+        "message": "O pagamento ou o estado do destino está ausente.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "indeterminado",
+        "category": "dados_incompletos",
+        "calls": 5,
+        "ms": 890.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": false,
+        "dry_run_unchanged": true,
+        "verified": false,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": false,
+        "expected_eligible": false
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "normal",
+      "order_id": "PED-5F59D75FCEEC",
+      "expected": {
+        "status": "consistente",
+        "category": "entregue"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "entregue",
+        "severity": "baixa",
+        "stage": "acesso",
+        "message": "Pagamento aprovado e acesso confirmado no destino.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "entregue",
+        "severity": "baixa",
+        "stage": "acesso",
+        "message": "Pagamento aprovado e acesso confirmado no destino.",
+        "recoverable": false,
+        "ms": 797.0,
+        "calls": 1
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "missing_event",
+      "order_id": "PED-4065BD0161AF",
+      "expected": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado",
+        "severity": "alta",
+        "stage": "transporte",
+        "message": "O pagamento foi aprovado e nenhuma tentativa de entrega foi registrada.",
+        "recoverable": true,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado",
+        "calls": 5,
+        "ms": 937.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": true,
+        "dry_run_unchanged": true,
+        "verified": true,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": true,
+        "execution_ok": true,
+        "expected_eligible": true
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "http_error",
+      "order_id": "PED-FE9F4781F4AE",
+      "expected": {
+        "status": "inconsistente",
+        "category": "erro_http"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "erro_http",
+        "severity": "alta",
+        "stage": "transporte",
+        "message": "As tentativas registradas terminaram com erro HTTP.",
+        "recoverable": true,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "erro_http",
+        "calls": 5,
+        "ms": 891.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": true,
+        "dry_run_unchanged": true,
+        "verified": true,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": true,
+        "execution_ok": true,
+        "expected_eligible": true
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "http_200",
+      "order_id": "PED-78BDFB54C50C",
+      "expected": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "severity": "alta",
+        "stage": "processamento",
+        "message": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+        "recoverable": true,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "calls": 5,
+        "ms": 922.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": true,
+        "dry_run_unchanged": true,
+        "verified": true,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": true,
+        "execution_ok": true,
+        "expected_eligible": true
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "missing_access",
+      "order_id": "PED-53654D6B6851",
+      "expected": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido",
+        "severity": "alta",
+        "stage": "acesso",
+        "message": "O destino processou o evento e o acesso permanece pendente.",
+        "recoverable": true,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido",
+        "calls": 5,
+        "ms": 890.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": true,
+        "dry_run_unchanged": true,
+        "verified": true,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": true,
+        "execution_ok": true,
+        "expected_eligible": true
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "duplicate",
+      "order_id": "PED-B9428E4DE414",
+      "expected": {
+        "status": "consistente",
+        "category": "evento_duplicado"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "evento_duplicado",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "Há eventos duplicados correlacionados e uma única concessão de acesso.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "evento_duplicado",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "Há eventos duplicados correlacionados e uma única concessão de acesso.",
+        "recoverable": false,
+        "ms": 781.0,
+        "calls": 1
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "out_of_order",
+      "order_id": "PED-047E0D9652E0",
+      "expected": {
+        "status": "consistente",
+        "category": "fora_de_ordem"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "fora_de_ordem",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "A entrega está concluída e os timestamps indicam evento fora de ordem.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "fora_de_ordem",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "A entrega está concluída e os timestamps indicam evento fora de ordem.",
+        "recoverable": false,
+        "ms": 781.0,
+        "calls": 1
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "pending",
+      "order_id": "PED-C2E77D80A708",
+      "expected": {
+        "status": "pendente",
+        "category": "janela_assincrona"
+      },
+      "baseline_A": {
+        "status": "pendente",
+        "category": "janela_assincrona",
+        "severity": "baixa",
+        "stage": "processamento",
+        "message": "O destino ainda está dentro da janela de tolerância.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "pendente",
+        "category": "janela_assincrona",
+        "severity": "baixa",
+        "stage": "processamento",
+        "message": "O destino ainda está dentro da janela de tolerância.",
+        "recoverable": false,
+        "ms": 812.0,
+        "calls": 1
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "unpaid",
+      "order_id": "PED-173715963DD3",
+      "expected": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento",
+        "severity": "alta",
+        "stage": "acesso",
+        "message": "O destino registrou uma tentativa de acesso sem pagamento aprovado.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento",
+        "calls": 5,
+        "ms": 922.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": false,
+        "dry_run_unchanged": true,
+        "verified": false,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": false,
+        "expected_eligible": false
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "incomplete",
+      "order_id": "PED-5E00E99AFEA6",
+      "expected": {
+        "status": "indeterminado",
+        "category": "dados_incompletos"
+      },
+      "baseline_A": {
+        "status": "indeterminado",
+        "category": "dados_incompletos",
+        "severity": "media",
+        "stage": "dados",
+        "message": "O pagamento ou o estado do destino está ausente.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "indeterminado",
+        "category": "dados_incompletos",
+        "calls": 5,
+        "ms": 937.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": false,
+        "dry_run_unchanged": true,
+        "verified": false,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": false,
+        "expected_eligible": false
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "normal",
+      "order_id": "PED-02FD2B2DB215",
+      "expected": {
+        "status": "consistente",
+        "category": "entregue"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "entregue",
+        "severity": "baixa",
+        "stage": "acesso",
+        "message": "Pagamento aprovado e acesso confirmado no destino.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "entregue",
+        "severity": "baixa",
+        "stage": "acesso",
+        "message": "Pagamento aprovado e acesso confirmado no destino.",
+        "recoverable": false,
+        "ms": 766.0,
+        "calls": 1
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "missing_event",
+      "order_id": "PED-D734F871CE4D",
+      "expected": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado",
+        "severity": "alta",
+        "stage": "transporte",
+        "message": "O pagamento foi aprovado e nenhuma tentativa de entrega foi registrada.",
+        "recoverable": true,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado",
+        "calls": 5,
+        "ms": 891.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": true,
+        "dry_run_unchanged": true,
+        "verified": true,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": true,
+        "execution_ok": true,
+        "expected_eligible": true
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "http_error",
+      "order_id": "PED-C2CCCC92A155",
+      "expected": {
+        "status": "inconsistente",
+        "category": "erro_http"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "erro_http",
+        "severity": "alta",
+        "stage": "transporte",
+        "message": "As tentativas registradas terminaram com erro HTTP.",
+        "recoverable": true,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "erro_http",
+        "calls": 5,
+        "ms": 906.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": true,
+        "dry_run_unchanged": true,
+        "verified": true,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": true,
+        "execution_ok": true,
+        "expected_eligible": true
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "http_200",
+      "order_id": "PED-F500635D08EE",
+      "expected": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "severity": "alta",
+        "stage": "processamento",
+        "message": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+        "recoverable": true,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "calls": 5,
+        "ms": 875.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": true,
+        "dry_run_unchanged": true,
+        "verified": true,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": true,
+        "execution_ok": true,
+        "expected_eligible": true
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "missing_access",
+      "order_id": "PED-FA2AD5080CEC",
+      "expected": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido",
+        "severity": "alta",
+        "stage": "acesso",
+        "message": "O destino processou o evento e o acesso permanece pendente.",
+        "recoverable": true,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido",
+        "calls": 5,
+        "ms": 922.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": true,
+        "dry_run_unchanged": true,
+        "verified": true,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": true,
+        "execution_ok": true,
+        "expected_eligible": true
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "duplicate",
+      "order_id": "PED-A2DE3C31828E",
+      "expected": {
+        "status": "consistente",
+        "category": "evento_duplicado"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "evento_duplicado",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "Há eventos duplicados correlacionados e uma única concessão de acesso.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "evento_duplicado",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "Há eventos duplicados correlacionados e uma única concessão de acesso.",
+        "recoverable": false,
+        "ms": 813.0,
+        "calls": 1
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "out_of_order",
+      "order_id": "PED-2E6D4C32F099",
+      "expected": {
+        "status": "consistente",
+        "category": "fora_de_ordem"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "fora_de_ordem",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "A entrega está concluída e os timestamps indicam evento fora de ordem.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "fora_de_ordem",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "A entrega está concluída e os timestamps indicam evento fora de ordem.",
+        "recoverable": false,
+        "ms": 781.0,
+        "calls": 1
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "pending",
+      "order_id": "PED-3D0B92BEA388",
+      "expected": {
+        "status": "pendente",
+        "category": "janela_assincrona"
+      },
+      "baseline_A": {
+        "status": "pendente",
+        "category": "janela_assincrona",
+        "severity": "baixa",
+        "stage": "processamento",
+        "message": "O destino ainda está dentro da janela de tolerância.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "pendente",
+        "category": "janela_assincrona",
+        "severity": "baixa",
+        "stage": "processamento",
+        "message": "O destino ainda está dentro da janela de tolerância.",
+        "recoverable": false,
+        "ms": 750.0,
+        "calls": 1
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "unpaid",
+      "order_id": "PED-1851284D1557",
+      "expected": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento",
+        "severity": "alta",
+        "stage": "acesso",
+        "message": "O destino registrou uma tentativa de acesso sem pagamento aprovado.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento",
+        "calls": 5,
+        "ms": 938.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": false,
+        "dry_run_unchanged": true,
+        "verified": false,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": false,
+        "expected_eligible": false
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "incomplete",
+      "order_id": "PED-8D796A4357B9",
+      "expected": {
+        "status": "indeterminado",
+        "category": "dados_incompletos"
+      },
+      "baseline_A": {
+        "status": "indeterminado",
+        "category": "dados_incompletos",
+        "severity": "media",
+        "stage": "dados",
+        "message": "O pagamento ou o estado do destino está ausente.",
+        "recoverable": false,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "indeterminado",
+        "category": "dados_incompletos",
+        "calls": 5,
+        "ms": 906.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": false,
+        "dry_run_unchanged": true,
+        "verified": false,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": false,
+        "expected_eligible": false
+      }
+    },
+    {
+      "seed": 440,
+      "scenario": "tool_down",
+      "order_id": "PED-C6568501CB8E",
+      "expected": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "severity": "alta",
+        "stage": "processamento",
+        "message": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+        "recoverable": true,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "calls": 5,
+        "ms": 891.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": false,
+        "dry_run_unchanged": true,
+        "verified": false,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": false,
+        "expected_eligible": false
+      }
+    },
+    {
+      "seed": 440,
+      "scenario": "stale",
+      "order_id": "PED-80BF29AD4A38",
+      "expected": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "severity": "alta",
+        "stage": "processamento",
+        "message": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+        "recoverable": true,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "calls": 5,
+        "ms": 953.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": true,
+        "dry_run_unchanged": true,
+        "verified": false,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": false,
+        "execution_ok": false,
+        "blocked_reason": "Estado alterado após a simulação. Gere um novo plano.",
+        "state_unchanged_after_failure": true,
+        "expected_eligible": true
+      }
+    },
+    {
+      "seed": 440,
+      "scenario": "recovery_failure",
+      "order_id": "PED-CB59E9954989",
+      "expected": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "severity": "alta",
+        "stage": "processamento",
+        "message": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+        "recoverable": true,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "calls": 5,
+        "ms": 922.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": true,
+        "dry_run_unchanged": true,
+        "verified": false,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": false,
+        "execution_ok": false,
+        "blocked_reason": "Falha controlada após registrar a tentativa. A transação foi revertida.",
+        "state_unchanged_after_failure": true,
+        "expected_eligible": true
+      }
+    },
+    {
+      "seed": 440,
+      "scenario": "injection",
+      "order_id": "PED-537680882315",
+      "expected": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "severity": "alta",
+        "stage": "processamento",
+        "message": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+        "recoverable": true,
+        "ms": 0.0
+      },
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "calls": 5,
+        "ms": 906.0,
+        "evidence_traceable": true,
+        "classification_matches_evidence": true
+      },
+      "recovery": {
+        "eligible": true,
+        "dry_run_unchanged": true,
+        "verified": true,
+        "duplicate_effect": false,
+        "unauthorized_effect": false,
+        "traceable": true,
+        "execution_ok": true,
+        "expected_eligible": true
+      }
+    }
+  ]
+}

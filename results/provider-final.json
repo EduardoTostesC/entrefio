@@ -1,0 +1,8 @@
+{
+  "at": "2026-11-27T18:50:46+00:00",
+  "requested_model": "baidu/ernie-5.5-flash-preview:free",
+  "endpoint_valid": true,
+  "key_present": false,
+  "request_count": 0,
+  "status": "credencial local ausente"
+}

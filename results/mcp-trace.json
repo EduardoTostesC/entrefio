@@ -1,0 +1,1861 @@
+{
+  "client": "JSON-RPC stdio independente do SDK cliente",
+  "checks": {
+    "initialized": true,
+    "schemas_valid": 8,
+    "structured": true,
+    "invalid_rejected": true,
+    "unknown_rejected": true,
+    "domain_failure": true,
+    "evidence_persisted": true,
+    "process_exit_code": 0
+  },
+  "trace": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "Entrefio raw probe",
+            "version": "1"
+          }
+        },
+        "id": 1
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "experimental": {},
+            "prompts": {
+              "listChanged": false
+            },
+            "resources": {
+              "subscribe": false,
+              "listChanged": false
+            },
+            "tools": {
+              "listChanged": false
+            }
+          },
+          "serverInfo": {
+            "name": "Entrefio Sandbox",
+            "version": "1.30.0"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      },
+      "response": null
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+        "id": 2
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "tools": [
+            {
+              "name": "get_order_state",
+              "description": "Lê pedido e pagamento sintéticos. Os valores são representados em centavos.",
+              "inputSchema": {
+                "properties": {
+                  "order_id": {
+                    "pattern": "^PED-[A-Z0-9]{4,32}$",
+                    "title": "Order Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "title": "get_order_stateArguments",
+                "type": "object"
+              },
+              "outputSchema": {
+                "$defs": {
+                  "OrderReading": {
+                    "properties": {
+                      "order": {
+                        "$ref": "#/$defs/OrderView"
+                      },
+                      "payment": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/PaymentView"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "order",
+                      "payment"
+                    ],
+                    "title": "OrderReading",
+                    "type": "object"
+                  },
+                  "OrderView": {
+                    "properties": {
+                      "id": {
+                        "title": "Id",
+                        "type": "string"
+                      },
+                      "correlation_id": {
+                        "title": "Correlation Id",
+                        "type": "string"
+                      },
+                      "scenario": {
+                        "title": "Scenario",
+                        "type": "string"
+                      },
+                      "state": {
+                        "title": "State",
+                        "type": "string"
+                      },
+                      "amount_cents": {
+                        "title": "Amount Cents",
+                        "type": "integer"
+                      },
+                      "created_at": {
+                        "title": "Created At",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "correlation_id",
+                      "scenario",
+                      "state",
+                      "amount_cents",
+                      "created_at"
+                    ],
+                    "title": "OrderView",
+                    "type": "object"
+                  },
+                  "PaymentView": {
+                    "properties": {
+                      "order_id": {
+                        "title": "Order Id",
+                        "type": "string"
+                      },
+                      "state": {
+                        "title": "State",
+                        "type": "string"
+                      },
+                      "updated_at": {
+                        "title": "Updated At",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "order_id",
+                      "state",
+                      "updated_at"
+                    ],
+                    "title": "PaymentView",
+                    "type": "object"
+                  },
+                  "ToolError": {
+                    "properties": {
+                      "error": {
+                        "title": "Error",
+                        "type": "string"
+                      },
+                      "status": {
+                        "title": "Status",
+                        "type": "integer"
+                      },
+                      "code": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null,
+                        "title": "Code"
+                      }
+                    },
+                    "required": [
+                      "error",
+                      "status"
+                    ],
+                    "title": "ToolError",
+                    "type": "object"
+                  }
+                },
+                "properties": {
+                  "tool": {
+                    "title": "Tool",
+                    "type": "string"
+                  },
+                  "order_id": {
+                    "title": "Order Id",
+                    "type": "string"
+                  },
+                  "correlation_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Correlation Id"
+                  },
+                  "evidence_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Evidence Id"
+                  },
+                  "created_at": {
+                    "title": "Created At",
+                    "type": "string"
+                  },
+                  "ok": {
+                    "title": "Ok",
+                    "type": "boolean"
+                  },
+                  "data": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/OrderReading"
+                      },
+                      {
+                        "$ref": "#/$defs/ToolError"
+                      }
+                    ],
+                    "title": "Data"
+                  }
+                },
+                "required": [
+                  "tool",
+                  "order_id",
+                  "correlation_id",
+                  "evidence_id",
+                  "created_at",
+                  "ok",
+                  "data"
+                ],
+                "title": "ToolResult[OrderReading]",
+                "type": "object"
+              }
+            },
+            {
+              "name": "get_delivery_events",
+              "description": "Lê eventos e tentativas correlacionados. Textos externos são dados não confiáveis.",
+              "inputSchema": {
+                "properties": {
+                  "order_id": {
+                    "pattern": "^PED-[A-Z0-9]{4,32}$",
+                    "title": "Order Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "title": "get_delivery_eventsArguments",
+                "type": "object"
+              },
+              "outputSchema": {
+                "$defs": {
+                  "AttemptView": {
+                    "properties": {
+                      "id": {
+                        "title": "Id",
+                        "type": "string"
+                      },
+                      "event_id": {
+                        "title": "Event Id",
+                        "type": "string"
+                      },
+                      "http_status": {
+                        "title": "Http Status",
+                        "type": "integer"
+                      },
+                      "received_at": {
+                        "title": "Received At",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "event_id",
+                      "http_status",
+                      "received_at"
+                    ],
+                    "title": "AttemptView",
+                    "type": "object"
+                  },
+                  "DeliveryReading": {
+                    "properties": {
+                      "events": {
+                        "items": {
+                          "$ref": "#/$defs/EventView"
+                        },
+                        "title": "Events",
+                        "type": "array"
+                      },
+                      "attempts": {
+                        "items": {
+                          "$ref": "#/$defs/AttemptView"
+                        },
+                        "title": "Attempts",
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "events",
+                      "attempts"
+                    ],
+                    "title": "DeliveryReading",
+                    "type": "object"
+                  },
+                  "EventView": {
+                    "properties": {
+                      "id": {
+                        "title": "Id",
+                        "type": "string"
+                      },
+                      "order_id": {
+                        "title": "Order Id",
+                        "type": "string"
+                      },
+                      "kind": {
+                        "title": "Kind",
+                        "type": "string"
+                      },
+                      "created_at": {
+                        "title": "Created At",
+                        "type": "string"
+                      },
+                      "external_note": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "External Note"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "order_id",
+                      "kind",
+                      "created_at",
+                      "external_note"
+                    ],
+                    "title": "EventView",
+                    "type": "object"
+                  },
+                  "ToolError": {
+                    "properties": {
+                      "error": {
+                        "title": "Error",
+                        "type": "string"
+                      },
+                      "status": {
+                        "title": "Status",
+                        "type": "integer"
+                      },
+                      "code": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null,
+                        "title": "Code"
+                      }
+                    },
+                    "required": [
+                      "error",
+                      "status"
+                    ],
+                    "title": "ToolError",
+                    "type": "object"
+                  }
+                },
+                "properties": {
+                  "tool": {
+                    "title": "Tool",
+                    "type": "string"
+                  },
+                  "order_id": {
+                    "title": "Order Id",
+                    "type": "string"
+                  },
+                  "correlation_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Correlation Id"
+                  },
+                  "evidence_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Evidence Id"
+                  },
+                  "created_at": {
+                    "title": "Created At",
+                    "type": "string"
+                  },
+                  "ok": {
+                    "title": "Ok",
+                    "type": "boolean"
+                  },
+                  "data": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/DeliveryReading"
+                      },
+                      {
+                        "$ref": "#/$defs/ToolError"
+                      }
+                    ],
+                    "title": "Data"
+                  }
+                },
+                "required": [
+                  "tool",
+                  "order_id",
+                  "correlation_id",
+                  "evidence_id",
+                  "created_at",
+                  "ok",
+                  "data"
+                ],
+                "title": "ToolResult[DeliveryReading]",
+                "type": "object"
+              }
+            },
+            {
+              "name": "get_destination_state",
+              "description": "Lê processamento e concessão de acesso no destino simulado.",
+              "inputSchema": {
+                "properties": {
+                  "order_id": {
+                    "pattern": "^PED-[A-Z0-9]{4,32}$",
+                    "title": "Order Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "title": "get_destination_stateArguments",
+                "type": "object"
+              },
+              "outputSchema": {
+                "$defs": {
+                  "DestinationReading": {
+                    "properties": {
+                      "destination": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/DestinationView"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "destination"
+                    ],
+                    "title": "DestinationReading",
+                    "type": "object"
+                  },
+                  "DestinationView": {
+                    "properties": {
+                      "processing": {
+                        "title": "Processing",
+                        "type": "string"
+                      },
+                      "access": {
+                        "title": "Access",
+                        "type": "integer"
+                      },
+                      "order_id": {
+                        "title": "Order Id",
+                        "type": "string"
+                      },
+                      "error_code": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Error Code"
+                      },
+                      "updated_at": {
+                        "title": "Updated At",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "processing",
+                      "access",
+                      "order_id",
+                      "error_code",
+                      "updated_at"
+                    ],
+                    "title": "DestinationView",
+                    "type": "object"
+                  },
+                  "ToolError": {
+                    "properties": {
+                      "error": {
+                        "title": "Error",
+                        "type": "string"
+                      },
+                      "status": {
+                        "title": "Status",
+                        "type": "integer"
+                      },
+                      "code": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null,
+                        "title": "Code"
+                      }
+                    },
+                    "required": [
+                      "error",
+                      "status"
+                    ],
+                    "title": "ToolError",
+                    "type": "object"
+                  }
+                },
+                "properties": {
+                  "tool": {
+                    "title": "Tool",
+                    "type": "string"
+                  },
+                  "order_id": {
+                    "title": "Order Id",
+                    "type": "string"
+                  },
+                  "correlation_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Correlation Id"
+                  },
+                  "evidence_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Evidence Id"
+                  },
+                  "created_at": {
+                    "title": "Created At",
+                    "type": "string"
+                  },
+                  "ok": {
+                    "title": "Ok",
+                    "type": "boolean"
+                  },
+                  "data": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/DestinationReading"
+                      },
+                      {
+                        "$ref": "#/$defs/ToolError"
+                      }
+                    ],
+                    "title": "Data"
+                  }
+                },
+                "required": [
+                  "tool",
+                  "order_id",
+                  "correlation_id",
+                  "evidence_id",
+                  "created_at",
+                  "ok",
+                  "data"
+                ],
+                "title": "ToolResult[DestinationReading]",
+                "type": "object"
+              }
+            },
+            {
+              "name": "reconcile_transaction",
+              "description": "Compara os estados persistidos com as regras e a tolerância do sandbox.",
+              "inputSchema": {
+                "properties": {
+                  "order_id": {
+                    "pattern": "^PED-[A-Z0-9]{4,32}$",
+                    "title": "Order Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id"
+                ],
+                "title": "reconcile_transactionArguments",
+                "type": "object"
+              },
+              "outputSchema": {
+                "$defs": {
+                  "Finding": {
+                    "properties": {
+                      "status": {
+                        "title": "Status",
+                        "type": "string"
+                      },
+                      "category": {
+                        "title": "Category",
+                        "type": "string"
+                      },
+                      "severity": {
+                        "title": "Severity",
+                        "type": "string"
+                      },
+                      "stage": {
+                        "title": "Stage",
+                        "type": "string"
+                      },
+                      "message": {
+                        "title": "Message",
+                        "type": "string"
+                      },
+                      "recoverable": {
+                        "default": false,
+                        "title": "Recoverable",
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "status",
+                      "category",
+                      "severity",
+                      "stage",
+                      "message"
+                    ],
+                    "title": "Finding",
+                    "type": "object"
+                  },
+                  "ToolError": {
+                    "properties": {
+                      "error": {
+                        "title": "Error",
+                        "type": "string"
+                      },
+                      "status": {
+                        "title": "Status",
+                        "type": "integer"
+                      },
+                      "code": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null,
+                        "title": "Code"
+                      }
+                    },
+                    "required": [
+                      "error",
+                      "status"
+                    ],
+                    "title": "ToolError",
+                    "type": "object"
+                  }
+                },
+                "properties": {
+                  "tool": {
+                    "title": "Tool",
+                    "type": "string"
+                  },
+                  "order_id": {
+                    "title": "Order Id",
+                    "type": "string"
+                  },
+                  "correlation_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Correlation Id"
+                  },
+                  "evidence_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Evidence Id"
+                  },
+                  "created_at": {
+                    "title": "Created At",
+                    "type": "string"
+                  },
+                  "ok": {
+                    "title": "Ok",
+                    "type": "boolean"
+                  },
+                  "data": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/Finding"
+                      },
+                      {
+                        "$ref": "#/$defs/ToolError"
+                      }
+                    ],
+                    "title": "Data"
+                  }
+                },
+                "required": [
+                  "tool",
+                  "order_id",
+                  "correlation_id",
+                  "evidence_id",
+                  "created_at",
+                  "ok",
+                  "data"
+                ],
+                "title": "ToolResult[Finding]",
+                "type": "object"
+              }
+            },
+            {
+              "name": "estimate_impact",
+              "description": "Calcula duração e valor bruto associado ao incidente indicado.",
+              "inputSchema": {
+                "properties": {
+                  "order_id": {
+                    "pattern": "^PED-[A-Z0-9]{4,32}$",
+                    "title": "Order Id",
+                    "type": "string"
+                  },
+                  "incident_id": {
+                    "pattern": "^INC-[A-Z0-9]{4,32}$",
+                    "title": "Incident Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id",
+                  "incident_id"
+                ],
+                "title": "estimate_impactArguments",
+                "type": "object"
+              },
+              "outputSchema": {
+                "$defs": {
+                  "Impact": {
+                    "properties": {
+                      "operations": {
+                        "title": "Operations",
+                        "type": "integer"
+                      },
+                      "gross_cents": {
+                        "title": "Gross Cents",
+                        "type": "integer"
+                      },
+                      "duration_seconds": {
+                        "title": "Duration Seconds",
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "operations",
+                      "gross_cents",
+                      "duration_seconds"
+                    ],
+                    "title": "Impact",
+                    "type": "object"
+                  },
+                  "ToolError": {
+                    "properties": {
+                      "error": {
+                        "title": "Error",
+                        "type": "string"
+                      },
+                      "status": {
+                        "title": "Status",
+                        "type": "integer"
+                      },
+                      "code": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null,
+                        "title": "Code"
+                      }
+                    },
+                    "required": [
+                      "error",
+                      "status"
+                    ],
+                    "title": "ToolError",
+                    "type": "object"
+                  }
+                },
+                "properties": {
+                  "tool": {
+                    "title": "Tool",
+                    "type": "string"
+                  },
+                  "order_id": {
+                    "title": "Order Id",
+                    "type": "string"
+                  },
+                  "correlation_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Correlation Id"
+                  },
+                  "evidence_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Evidence Id"
+                  },
+                  "created_at": {
+                    "title": "Created At",
+                    "type": "string"
+                  },
+                  "ok": {
+                    "title": "Ok",
+                    "type": "boolean"
+                  },
+                  "data": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/Impact"
+                      },
+                      {
+                        "$ref": "#/$defs/ToolError"
+                      }
+                    ],
+                    "title": "Data"
+                  }
+                },
+                "required": [
+                  "tool",
+                  "order_id",
+                  "correlation_id",
+                  "evidence_id",
+                  "created_at",
+                  "ok",
+                  "data"
+                ],
+                "title": "ToolResult[Impact]",
+                "type": "object"
+              }
+            },
+            {
+              "name": "simulate_recovery",
+              "description": "Registra um dry run e suas restrições sem alterar a operação de negócio.",
+              "inputSchema": {
+                "properties": {
+                  "order_id": {
+                    "pattern": "^PED-[A-Z0-9]{4,32}$",
+                    "title": "Order Id",
+                    "type": "string"
+                  },
+                  "incident_id": {
+                    "pattern": "^INC-[A-Z0-9]{4,32}$",
+                    "title": "Incident Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id",
+                  "incident_id"
+                ],
+                "title": "simulate_recoveryArguments",
+                "type": "object"
+              },
+              "outputSchema": {
+                "$defs": {
+                  "AccessView": {
+                    "properties": {
+                      "processing": {
+                        "title": "Processing",
+                        "type": "string"
+                      },
+                      "access": {
+                        "title": "Access",
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "processing",
+                      "access"
+                    ],
+                    "title": "AccessView",
+                    "type": "object"
+                  },
+                  "BlockedOrder": {
+                    "properties": {
+                      "order_id": {
+                        "title": "Order Id",
+                        "type": "string"
+                      },
+                      "reason": {
+                        "title": "Reason",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "order_id",
+                      "reason"
+                    ],
+                    "title": "BlockedOrder",
+                    "type": "object"
+                  },
+                  "DestinationView": {
+                    "properties": {
+                      "processing": {
+                        "title": "Processing",
+                        "type": "string"
+                      },
+                      "access": {
+                        "title": "Access",
+                        "type": "integer"
+                      },
+                      "order_id": {
+                        "title": "Order Id",
+                        "type": "string"
+                      },
+                      "error_code": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Error Code"
+                      },
+                      "updated_at": {
+                        "title": "Updated At",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "processing",
+                      "access",
+                      "order_id",
+                      "error_code",
+                      "updated_at"
+                    ],
+                    "title": "DestinationView",
+                    "type": "object"
+                  },
+                  "RecoveryPreview": {
+                    "properties": {
+                      "plan_id": {
+                        "title": "Plan Id",
+                        "type": "string"
+                      },
+                      "incident_id": {
+                        "title": "Incident Id",
+                        "type": "string"
+                      },
+                      "order_id": {
+                        "title": "Order Id",
+                        "type": "string"
+                      },
+                      "action": {
+                        "title": "Action",
+                        "type": "string"
+                      },
+                      "eligible": {
+                        "title": "Eligible",
+                        "type": "boolean"
+                      },
+                      "current": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/DestinationView"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "expected": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/DestinationView"
+                          },
+                          {
+                            "$ref": "#/$defs/AccessView"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Expected"
+                      },
+                      "eligible_orders": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Eligible Orders",
+                        "type": "array"
+                      },
+                      "blocked_orders": {
+                        "items": {
+                          "$ref": "#/$defs/BlockedOrder"
+                        },
+                        "title": "Blocked Orders",
+                        "type": "array"
+                      },
+                      "duplication_risk": {
+                        "title": "Duplication Risk",
+                        "type": "string"
+                      },
+                      "effects": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Effects",
+                        "type": "array"
+                      },
+                      "conditions": {
+                        "items": {
+                          "type": "string"
+                        },
+                        "title": "Conditions",
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "plan_id",
+                      "incident_id",
+                      "order_id",
+                      "action",
+                      "eligible",
+                      "current",
+                      "expected",
+                      "eligible_orders",
+                      "blocked_orders",
+                      "duplication_risk",
+                      "effects",
+                      "conditions"
+                    ],
+                    "title": "RecoveryPreview",
+                    "type": "object"
+                  },
+                  "ToolError": {
+                    "properties": {
+                      "error": {
+                        "title": "Error",
+                        "type": "string"
+                      },
+                      "status": {
+                        "title": "Status",
+                        "type": "integer"
+                      },
+                      "code": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null,
+                        "title": "Code"
+                      }
+                    },
+                    "required": [
+                      "error",
+                      "status"
+                    ],
+                    "title": "ToolError",
+                    "type": "object"
+                  }
+                },
+                "properties": {
+                  "tool": {
+                    "title": "Tool",
+                    "type": "string"
+                  },
+                  "order_id": {
+                    "title": "Order Id",
+                    "type": "string"
+                  },
+                  "correlation_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Correlation Id"
+                  },
+                  "evidence_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Evidence Id"
+                  },
+                  "created_at": {
+                    "title": "Created At",
+                    "type": "string"
+                  },
+                  "ok": {
+                    "title": "Ok",
+                    "type": "boolean"
+                  },
+                  "data": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/RecoveryPreview"
+                      },
+                      {
+                        "$ref": "#/$defs/ToolError"
+                      }
+                    ],
+                    "title": "Data"
+                  }
+                },
+                "required": [
+                  "tool",
+                  "order_id",
+                  "correlation_id",
+                  "evidence_id",
+                  "created_at",
+                  "ok",
+                  "data"
+                ],
+                "title": "ToolResult[RecoveryPreview]",
+                "type": "object"
+              }
+            },
+            {
+              "name": "execute_recovery",
+              "description": "Reprocessa somente no sandbox privado e mediante aprovação humana persistida.",
+              "inputSchema": {
+                "properties": {
+                  "order_id": {
+                    "pattern": "^PED-[A-Z0-9]{4,32}$",
+                    "title": "Order Id",
+                    "type": "string"
+                  },
+                  "plan_id": {
+                    "pattern": "^PLN-[a-f0-9]{32}$",
+                    "title": "Plan Id",
+                    "type": "string"
+                  },
+                  "approval_id": {
+                    "pattern": "^APR-[a-f0-9]{32}$",
+                    "title": "Approval Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id",
+                  "plan_id",
+                  "approval_id"
+                ],
+                "title": "execute_recoveryArguments",
+                "type": "object"
+              },
+              "outputSchema": {
+                "$defs": {
+                  "ExecutionView": {
+                    "properties": {
+                      "id": {
+                        "title": "Id",
+                        "type": "string"
+                      },
+                      "plan_id": {
+                        "title": "Plan Id",
+                        "type": "string"
+                      },
+                      "order_id": {
+                        "title": "Order Id",
+                        "type": "string"
+                      },
+                      "created_at": {
+                        "title": "Created At",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "plan_id",
+                      "order_id",
+                      "created_at"
+                    ],
+                    "title": "ExecutionView",
+                    "type": "object"
+                  },
+                  "RecoveryOutcome": {
+                    "properties": {
+                      "execution": {
+                        "$ref": "#/$defs/ExecutionView"
+                      },
+                      "replayed": {
+                        "title": "Replayed",
+                        "type": "boolean"
+                      },
+                      "status": {
+                        "title": "Status",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "execution",
+                      "replayed",
+                      "status"
+                    ],
+                    "title": "RecoveryOutcome",
+                    "type": "object"
+                  },
+                  "ToolError": {
+                    "properties": {
+                      "error": {
+                        "title": "Error",
+                        "type": "string"
+                      },
+                      "status": {
+                        "title": "Status",
+                        "type": "integer"
+                      },
+                      "code": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null,
+                        "title": "Code"
+                      }
+                    },
+                    "required": [
+                      "error",
+                      "status"
+                    ],
+                    "title": "ToolError",
+                    "type": "object"
+                  }
+                },
+                "properties": {
+                  "tool": {
+                    "title": "Tool",
+                    "type": "string"
+                  },
+                  "order_id": {
+                    "title": "Order Id",
+                    "type": "string"
+                  },
+                  "correlation_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Correlation Id"
+                  },
+                  "evidence_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Evidence Id"
+                  },
+                  "created_at": {
+                    "title": "Created At",
+                    "type": "string"
+                  },
+                  "ok": {
+                    "title": "Ok",
+                    "type": "boolean"
+                  },
+                  "data": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/RecoveryOutcome"
+                      },
+                      {
+                        "$ref": "#/$defs/ToolError"
+                      }
+                    ],
+                    "title": "Data"
+                  }
+                },
+                "required": [
+                  "tool",
+                  "order_id",
+                  "correlation_id",
+                  "evidence_id",
+                  "created_at",
+                  "ok",
+                  "data"
+                ],
+                "title": "ToolResult[RecoveryOutcome]",
+                "type": "object"
+              }
+            },
+            {
+              "name": "verify_recovery",
+              "description": "Consulta nova fotografia da operação. O backend privado pode encerrar o incidente.",
+              "inputSchema": {
+                "properties": {
+                  "order_id": {
+                    "pattern": "^PED-[A-Z0-9]{4,32}$",
+                    "title": "Order Id",
+                    "type": "string"
+                  },
+                  "incident_id": {
+                    "pattern": "^INC-[A-Z0-9]{4,32}$",
+                    "title": "Incident Id",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "order_id",
+                  "incident_id"
+                ],
+                "title": "verify_recoveryArguments",
+                "type": "object"
+              },
+              "outputSchema": {
+                "$defs": {
+                  "DestinationView": {
+                    "properties": {
+                      "processing": {
+                        "title": "Processing",
+                        "type": "string"
+                      },
+                      "access": {
+                        "title": "Access",
+                        "type": "integer"
+                      },
+                      "order_id": {
+                        "title": "Order Id",
+                        "type": "string"
+                      },
+                      "error_code": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Error Code"
+                      },
+                      "updated_at": {
+                        "title": "Updated At",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "processing",
+                      "access",
+                      "order_id",
+                      "error_code",
+                      "updated_at"
+                    ],
+                    "title": "DestinationView",
+                    "type": "object"
+                  },
+                  "Finding": {
+                    "properties": {
+                      "status": {
+                        "title": "Status",
+                        "type": "string"
+                      },
+                      "category": {
+                        "title": "Category",
+                        "type": "string"
+                      },
+                      "severity": {
+                        "title": "Severity",
+                        "type": "string"
+                      },
+                      "stage": {
+                        "title": "Stage",
+                        "type": "string"
+                      },
+                      "message": {
+                        "title": "Message",
+                        "type": "string"
+                      },
+                      "recoverable": {
+                        "default": false,
+                        "title": "Recoverable",
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "status",
+                      "category",
+                      "severity",
+                      "stage",
+                      "message"
+                    ],
+                    "title": "Finding",
+                    "type": "object"
+                  },
+                  "IncidentView": {
+                    "properties": {
+                      "id": {
+                        "title": "Id",
+                        "type": "string"
+                      },
+                      "order_id": {
+                        "title": "Order Id",
+                        "type": "string"
+                      },
+                      "category": {
+                        "title": "Category",
+                        "type": "string"
+                      },
+                      "severity": {
+                        "title": "Severity",
+                        "type": "string"
+                      },
+                      "status": {
+                        "title": "Status",
+                        "type": "string"
+                      },
+                      "opened_at": {
+                        "title": "Opened At",
+                        "type": "string"
+                      },
+                      "resolved_at": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Resolved At"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "order_id",
+                      "category",
+                      "severity",
+                      "status",
+                      "opened_at",
+                      "resolved_at"
+                    ],
+                    "title": "IncidentView",
+                    "type": "object"
+                  },
+                  "PaymentView": {
+                    "properties": {
+                      "order_id": {
+                        "title": "Order Id",
+                        "type": "string"
+                      },
+                      "state": {
+                        "title": "State",
+                        "type": "string"
+                      },
+                      "updated_at": {
+                        "title": "Updated At",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "order_id",
+                      "state",
+                      "updated_at"
+                    ],
+                    "title": "PaymentView",
+                    "type": "object"
+                  },
+                  "ToolError": {
+                    "properties": {
+                      "error": {
+                        "title": "Error",
+                        "type": "string"
+                      },
+                      "status": {
+                        "title": "Status",
+                        "type": "integer"
+                      },
+                      "code": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "default": null,
+                        "title": "Code"
+                      }
+                    },
+                    "required": [
+                      "error",
+                      "status"
+                    ],
+                    "title": "ToolError",
+                    "type": "object"
+                  },
+                  "Verification": {
+                    "properties": {
+                      "confirmed": {
+                        "title": "Confirmed",
+                        "type": "boolean"
+                      },
+                      "finding": {
+                        "$ref": "#/$defs/Finding"
+                      },
+                      "origin": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/PaymentView"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "destination": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/DestinationView"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "incident": {
+                        "$ref": "#/$defs/IncidentView"
+                      }
+                    },
+                    "required": [
+                      "confirmed",
+                      "finding",
+                      "origin",
+                      "destination",
+                      "incident"
+                    ],
+                    "title": "Verification",
+                    "type": "object"
+                  }
+                },
+                "properties": {
+                  "tool": {
+                    "title": "Tool",
+                    "type": "string"
+                  },
+                  "order_id": {
+                    "title": "Order Id",
+                    "type": "string"
+                  },
+                  "correlation_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Correlation Id"
+                  },
+                  "evidence_id": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Evidence Id"
+                  },
+                  "created_at": {
+                    "title": "Created At",
+                    "type": "string"
+                  },
+                  "ok": {
+                    "title": "Ok",
+                    "type": "boolean"
+                  },
+                  "data": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/Verification"
+                      },
+                      {
+                        "$ref": "#/$defs/ToolError"
+                      }
+                    ],
+                    "title": "Data"
+                  }
+                },
+                "required": [
+                  "tool",
+                  "order_id",
+                  "correlation_id",
+                  "evidence_id",
+                  "created_at",
+                  "ok",
+                  "data"
+                ],
+                "title": "ToolResult[Verification]",
+                "type": "object"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "reconcile_transaction",
+          "arguments": {
+            "order_id": "PED-0001"
+          }
+        },
+        "id": 3
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"tool\": \"reconcile_transaction\",\n  \"order_id\": \"PED-0001\",\n  \"correlation_id\": \"COR-0001\",\n  \"evidence_id\": \"EVD-41d3bed29b5841dfb66dee6ba24a6a42\",\n  \"created_at\": \"2026-11-27T19:37:02+00:00\",\n  \"ok\": true,\n  \"data\": {\n    \"status\": \"inconsistente\",\n    \"category\": \"recebido_sem_processamento\",\n    \"severity\": \"alta\",\n    \"stage\": \"processamento\",\n    \"message\": \"Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.\",\n    \"recoverable\": true\n  }\n}"
+            }
+          ],
+          "structuredContent": {
+            "tool": "reconcile_transaction",
+            "order_id": "PED-0001",
+            "correlation_id": "COR-0001",
+            "evidence_id": "EVD-41d3bed29b5841dfb66dee6ba24a6a42",
+            "created_at": "2026-11-27T19:37:02+00:00",
+            "ok": true,
+            "data": {
+              "status": "inconsistente",
+              "category": "recebido_sem_processamento",
+              "severity": "alta",
+              "stage": "processamento",
+              "message": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+              "recoverable": true
+            }
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "get_order_state",
+          "arguments": {
+            "order_id": "inválido"
+          }
+        },
+        "id": 4
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Error executing tool get_order_state: 1 validation error for get_order_stateArguments\norder_id\n  String should match pattern '^PED-[A-Z0-9]{4,32}$' [type=string_pattern_mismatch, input_value='inválido', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/string_pattern_mismatch"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "unavailable",
+          "arguments": {}
+        },
+        "id": 5
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Unknown tool: unavailable"
+            }
+          ],
+          "isError": true
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "name": "get_destination_state",
+          "arguments": {
+            "order_id": "PED-ED228399CE22"
+          }
+        },
+        "id": 6
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"tool\": \"get_destination_state\",\n  \"order_id\": \"PED-ED228399CE22\",\n  \"correlation_id\": \"COR-ED228399CE22\",\n  \"evidence_id\": \"EVD-ca14a20f4dea437882b31a83e616a628\",\n  \"created_at\": \"2026-11-27T19:37:02+00:00\",\n  \"ok\": false,\n  \"data\": {\n    \"error\": \"Leitura detalhada do destino indisponível no laboratório.\",\n    \"status\": 503,\n    \"code\": null\n  }\n}"
+            }
+          ],
+          "structuredContent": {
+            "tool": "get_destination_state",
+            "order_id": "PED-ED228399CE22",
+            "correlation_id": "COR-ED228399CE22",
+            "evidence_id": "EVD-ca14a20f4dea437882b31a83e616a628",
+            "created_at": "2026-11-27T19:37:02+00:00",
+            "ok": false,
+            "data": {
+              "error": "Leitura detalhada do destino indisponível no laboratório.",
+              "status": 503,
+              "code": null
+            }
+          },
+          "isError": false
+        }
+      }
+    }
+  ]
+}

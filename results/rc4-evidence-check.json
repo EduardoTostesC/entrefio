@@ -1,0 +1,10 @@
+{
+  "investigation": "INV-591fdde999fb4a8ab9f4c07801153962",
+  "order": "PED-0001",
+  "claims_matching_persisted_data": 4,
+  "claims_checked": 4,
+  "reads_checked": 4,
+  "budget_used": 9,
+  "budget_limit": 10,
+  "local_remaining": 1
+}

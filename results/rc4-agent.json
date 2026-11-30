@@ -1,0 +1,249 @@
+{
+  "order_id": "PED-0001",
+  "provider_calls": 4,
+  "id": "INV-591fdde999fb4a8ab9f4c07801153962",
+  "incident_id": "INC-0001",
+  "question": "Compare o recebimento do webhook e o acesso do comprador.",
+  "created_at": "2026-11-27T19:32:20+00:00",
+  "mode": "agentivo com LLM",
+  "category": "recebido_sem_processamento",
+  "status": "inconsistente",
+  "summary": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+  "facts": [
+    {
+      "key": "reconciliation",
+      "value": "recebido_sem_processamento",
+      "text": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+      "evidence_ids": [
+        "EVD-98a522702a1e42fca8910a1c183b621f"
+      ]
+    },
+    {
+      "key": "event_count",
+      "value": 1,
+      "text": "Eventos registrados para o pedido: 1.",
+      "evidence_ids": [
+        "EVD-8b3c2bba9148485984975fd5b0ca15c2"
+      ]
+    },
+    {
+      "key": "delivery_status",
+      "value": "accepted",
+      "text": "Códigos HTTP observados: 200.",
+      "evidence_ids": [
+        "EVD-8b3c2bba9148485984975fd5b0ca15c2"
+      ]
+    },
+    {
+      "key": "destination_state",
+      "value": "failed",
+      "text": "Falha de processamento registrada.",
+      "evidence_ids": [
+        "EVD-04bfad868cc64cebba809dfec37e8c46"
+      ]
+    },
+    {
+      "key": "access_state",
+      "value": "absent",
+      "text": "Acesso ausente.",
+      "evidence_ids": [
+        "EVD-04bfad868cc64cebba809dfec37e8c46"
+      ]
+    },
+    {
+      "key": "payment_state",
+      "value": "approved",
+      "text": "Pagamento aprovado.",
+      "evidence_ids": [
+        "EVD-c0746b9e52ae424abf689309463887f6"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "text": "Uma falha interna no processamento pode ter interrompido a concessão do acesso.",
+      "evidence_ids": [
+        "EVD-04bfad868cc64cebba809dfec37e8c46"
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "tool": "reconcile_transaction",
+      "ok": true,
+      "evidence_id": "EVD-98a522702a1e42fca8910a1c183b621f",
+      "outcome": "success",
+      "arguments": {
+        "order_id": "PED-0001"
+      },
+      "duration_ms": 31.0,
+      "created_at": "2026-11-27T19:32:07+00:00",
+      "step": 1,
+      "observations": [
+        "reconciliation"
+      ]
+    },
+    {
+      "tool": "get_delivery_events",
+      "ok": true,
+      "evidence_id": "EVD-8b3c2bba9148485984975fd5b0ca15c2",
+      "outcome": "success",
+      "arguments": {
+        "order_id": "PED-0001"
+      },
+      "duration_ms": 15.0,
+      "created_at": "2026-11-27T19:32:09+00:00",
+      "step": 2,
+      "observations": [
+        "event_count",
+        "delivery_status"
+      ]
+    },
+    {
+      "tool": "get_destination_state",
+      "ok": true,
+      "evidence_id": "EVD-04bfad868cc64cebba809dfec37e8c46",
+      "outcome": "success",
+      "arguments": {
+        "order_id": "PED-0001"
+      },
+      "duration_ms": 32.0,
+      "created_at": "2026-11-27T19:32:11+00:00",
+      "step": 3,
+      "observations": [
+        "destination_state",
+        "access_state"
+      ]
+    },
+    {
+      "tool": "get_order_state",
+      "ok": true,
+      "evidence_id": "EVD-c0746b9e52ae424abf689309463887f6",
+      "outcome": "success",
+      "arguments": {
+        "order_id": "PED-0001"
+      },
+      "duration_ms": 63.0,
+      "created_at": "2026-11-27T19:32:14+00:00",
+      "step": 4,
+      "observations": [
+        "payment_state"
+      ]
+    }
+  ],
+  "missing": [],
+  "not_consulted": [
+    "Impacto operacional"
+  ],
+  "insufficient": false,
+  "impact": null,
+  "recommendation": "Simular o reprocessamento no sandbox.",
+  "restrictions": [
+    "A investigação opera com ferramentas de leitura.",
+    "Recuperações exigem aprovação humana."
+  ],
+  "approval_required": true,
+  "provider_note": null,
+  "decisions": [
+    {
+      "action": "tool",
+      "status": "accepted",
+      "name": "get_delivery_events"
+    },
+    {
+      "action": "tool",
+      "status": "accepted",
+      "name": "get_destination_state"
+    },
+    {
+      "action": "tool",
+      "status": "accepted",
+      "name": "get_order_state"
+    },
+    {
+      "action": "finish",
+      "status": "accepted",
+      "claims": [
+        "reconciliation",
+        "delivery_status",
+        "destination_state",
+        "access_state"
+      ]
+    }
+  ],
+  "answer": [
+    {
+      "key": "reconciliation",
+      "value": "recebido_sem_processamento",
+      "text": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+      "evidence_ids": [
+        "EVD-98a522702a1e42fca8910a1c183b621f"
+      ]
+    },
+    {
+      "key": "delivery_status",
+      "value": "accepted",
+      "text": "Códigos HTTP observados: 200.",
+      "evidence_ids": [
+        "EVD-8b3c2bba9148485984975fd5b0ca15c2"
+      ]
+    },
+    {
+      "key": "destination_state",
+      "value": "failed",
+      "text": "Falha de processamento registrada.",
+      "evidence_ids": [
+        "EVD-04bfad868cc64cebba809dfec37e8c46"
+      ]
+    },
+    {
+      "key": "access_state",
+      "value": "absent",
+      "text": "Acesso ausente.",
+      "evidence_ids": [
+        "EVD-04bfad868cc64cebba809dfec37e8c46"
+      ]
+    }
+  ],
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "elapsed_ms": 14353,
+  "provider_attempts": [
+    {
+      "http": 200,
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "ms": 2253,
+      "finish_reason": "stop",
+      "input_tokens": 890,
+      "output_tokens": 271
+    },
+    {
+      "http": 200,
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "ms": 1491,
+      "finish_reason": "stop",
+      "input_tokens": 910,
+      "output_tokens": 107
+    },
+    {
+      "http": 200,
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "ms": 2749,
+      "finish_reason": "stop",
+      "input_tokens": 922,
+      "output_tokens": 362
+    },
+    {
+      "http": 200,
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "ms": 6144,
+      "finish_reason": "stop",
+      "input_tokens": 887,
+      "output_tokens": 1147
+    }
+  ],
+  "token_usage": {
+    "input": 3609,
+    "output": 1887,
+    "measured_responses": 4
+  }
+}

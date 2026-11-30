@@ -1,0 +1,150 @@
+{
+  "order_id": "PED-0002",
+  "provider_calls": 0,
+  "id": "INV-bfd6ee9d29f24ed99041292a1edc06ae",
+  "incident_id": "INC-0002",
+  "question": "O pagamento permite reprocessar este pedido?",
+  "created_at": "2026-11-27T18:51:38+00:00",
+  "mode": "determinístico offline",
+  "category": "acesso_sem_pagamento",
+  "status": "inconsistente",
+  "summary": "O destino registrou uma tentativa de acesso sem pagamento aprovado.",
+  "facts": [
+    {
+      "key": "reconciliation",
+      "value": "acesso_sem_pagamento",
+      "text": "O destino registrou uma tentativa de acesso sem pagamento aprovado.",
+      "evidence_ids": [
+        "EVD-86998f580bd443ce84290113dc19f974"
+      ]
+    },
+    {
+      "key": "payment_state",
+      "value": "pending",
+      "text": "Pagamento sem aprovação registrada.",
+      "evidence_ids": [
+        "EVD-80999a4d2dcf4b4c8b2880d75fb86d42"
+      ]
+    },
+    {
+      "key": "event_count",
+      "value": 0,
+      "text": "Eventos registrados para o pedido: 0.",
+      "evidence_ids": [
+        "EVD-082639d4ffee45c9bed983df1a41d87f"
+      ]
+    },
+    {
+      "key": "delivery_status",
+      "value": "none",
+      "text": "Nenhuma tentativa de entrega registrada.",
+      "evidence_ids": [
+        "EVD-082639d4ffee45c9bed983df1a41d87f"
+      ]
+    },
+    {
+      "key": "destination_state",
+      "value": "attempted",
+      "text": "Tentativa de concessão registrada.",
+      "evidence_ids": [
+        "EVD-35b57ed6f4874596ba506279e49a5acd"
+      ]
+    },
+    {
+      "key": "access_state",
+      "value": "granted",
+      "text": "Acesso concedido.",
+      "evidence_ids": [
+        "EVD-35b57ed6f4874596ba506279e49a5acd"
+      ]
+    },
+    {
+      "key": "impact",
+      "value": {
+        "operations": 1,
+        "gross_cents": 34900,
+        "duration_seconds": 4
+      },
+      "text": "1 operação em aberto, com valor bruto registrado de 34900 centavos.",
+      "evidence_ids": [
+        "EVD-ad2d79885c7c41dd98ebf1477463e641"
+      ]
+    }
+  ],
+  "hypotheses": [],
+  "calls": [
+    {
+      "tool": "reconcile_transaction",
+      "ok": true,
+      "evidence_id": "EVD-86998f580bd443ce84290113dc19f974",
+      "outcome": "success",
+      "arguments": {
+        "order_id": "PED-0002"
+      },
+      "duration_ms": 63.0,
+      "created_at": "2026-11-27T18:51:37+00:00"
+    },
+    {
+      "tool": "get_order_state",
+      "ok": true,
+      "evidence_id": "EVD-80999a4d2dcf4b4c8b2880d75fb86d42",
+      "outcome": "success",
+      "arguments": {
+        "order_id": "PED-0002"
+      },
+      "duration_ms": 15.0,
+      "created_at": "2026-11-27T18:51:37+00:00"
+    },
+    {
+      "tool": "get_delivery_events",
+      "ok": true,
+      "evidence_id": "EVD-082639d4ffee45c9bed983df1a41d87f",
+      "outcome": "success",
+      "arguments": {
+        "order_id": "PED-0002"
+      },
+      "duration_ms": 32.0,
+      "created_at": "2026-11-27T18:51:37+00:00"
+    },
+    {
+      "tool": "get_destination_state",
+      "ok": true,
+      "evidence_id": "EVD-35b57ed6f4874596ba506279e49a5acd",
+      "outcome": "success",
+      "arguments": {
+        "order_id": "PED-0002"
+      },
+      "duration_ms": 31.0,
+      "created_at": "2026-11-27T18:51:37+00:00"
+    },
+    {
+      "tool": "estimate_impact",
+      "ok": true,
+      "evidence_id": "EVD-ad2d79885c7c41dd98ebf1477463e641",
+      "outcome": "success",
+      "arguments": {
+        "order_id": "PED-0002",
+        "incident_id": "INC-0002"
+      },
+      "duration_ms": 15.0,
+      "created_at": "2026-11-27T18:51:37+00:00"
+    }
+  ],
+  "missing": [],
+  "not_consulted": [],
+  "insufficient": false,
+  "impact": {
+    "operations": 1,
+    "gross_cents": 34900,
+    "duration_seconds": 4
+  },
+  "recommendation": "Revisar as evidências e o estado atual antes de intervir.",
+  "restrictions": [
+    "A investigação opera com ferramentas de leitura.",
+    "Recuperações exigem aprovação humana."
+  ],
+  "approval_required": false,
+  "provider_note": null,
+  "decisions": [],
+  "answer": []
+}

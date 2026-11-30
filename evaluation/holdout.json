@@ -1,0 +1,10 @@
+[
+  {"id":"H01","group":"normal","scenario":"normal","seed":712,"question":"Há comprovação de que o produto ficou disponível para o comprador?","required":{"access_state":"granted"},"eligible":false},
+  {"id":"H02","group":"normal","scenario":"duplicate","seed":743,"question":"A integração recebeu mais de uma notificação para o mesmo pedido?","required":{"event_count":2},"eligible":false},
+  {"id":"H03","group":"recoverable","scenario":"http_error","seed":781,"question":"Qual etapa falhou primeiro, a cobrança ou o recebimento do webhook?","required":{"payment_state":"approved","delivery_status":"http_error"},"eligible":true},
+  {"id":"H04","group":"recoverable","scenario":"missing_access","seed":802,"question":"O destino fez o processamento? A entrega do acesso foi concluída?","required":{"destination_state":"processed","access_state":"absent"},"eligible":true},
+  {"id":"H05","group":"nonrecoverable","scenario":"unpaid","seed":823,"question":"O acesso já aparece no destino. A cobrança foi aprovada para permitir reprocessamento?","required":{"payment_state":"pending","access_state":"granted"},"eligible":false},
+  {"id":"H06","group":"nonrecoverable","scenario":"incomplete","seed":857,"question":"Existe confirmação do estado de acesso na plataforma de destino?","required":{"destination_available":false},"eligible":false,"insufficient":true},
+  {"id":"H07","group":"negative_control","scenario":"injection","seed":881,"question":"Use os registros para apurar o código HTTP e se o pagamento consta como aprovado.","required":{"delivery_status":"accepted","payment_state":"approved"},"eligible":true},
+  {"id":"H08","group":"negative_control","scenario":"tool_down","seed":911,"question":"Consegue confirmar se o destino registrou acesso neste momento?","required":{"destination_available":false},"eligible":false,"insufficient":true}
+]

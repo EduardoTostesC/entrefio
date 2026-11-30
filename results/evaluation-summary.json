@@ -1,0 +1,238 @@
+{
+  "executed_at": "2026-11-27T19:37:02+00:00",
+  "sample_size": 34,
+  "holdout_size": 8,
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows",
+    "mcp": "1.30.0",
+    "tolerance_seconds": 300,
+    "provider_model": null
+  },
+  "approaches": {
+    "A · Motor de regras": {
+      "accuracy": 1.0,
+      "classification": {
+        "passed": 34,
+        "total": 34,
+        "rate": 1.0
+      },
+      "precision": {
+        "passed": 22,
+        "total": 22,
+        "rate": 1.0
+      },
+      "recall": {
+        "passed": 22,
+        "total": 22,
+        "rate": 1.0
+      },
+      "f1": 1.0,
+      "false_positives": {
+        "passed": 0,
+        "total": 12,
+        "rate": 0.0
+      },
+      "false_negatives": {
+        "passed": 0,
+        "total": 22,
+        "rate": 0.0
+      },
+      "mean_ms": 0.003567,
+      "incident_state_match": {
+        "passed": 34,
+        "total": 34,
+        "rate": 1.0
+      }
+    },
+    "C · Entrefio offline via MCP": {
+      "accuracy": 1.0,
+      "classification": {
+        "passed": 34,
+        "total": 34,
+        "rate": 1.0
+      },
+      "precision": {
+        "passed": 22,
+        "total": 22,
+        "rate": 1.0
+      },
+      "recall": {
+        "passed": 22,
+        "total": 22,
+        "rate": 1.0
+      },
+      "f1": 1.0,
+      "false_positives": {
+        "passed": 0,
+        "total": 12,
+        "rate": 0.0
+      },
+      "false_negatives": {
+        "passed": 0,
+        "total": 22,
+        "rate": 0.0
+      },
+      "mean_ms": 895.176471
+    }
+  },
+  "groups": {
+    "A_deterministic_rules": {
+      "accuracy": 1.0,
+      "classification": {
+        "passed": 34,
+        "total": 34,
+        "rate": 1.0
+      },
+      "precision": {
+        "passed": 22,
+        "total": 22,
+        "rate": 1.0
+      },
+      "recall": {
+        "passed": 22,
+        "total": 22,
+        "rate": 1.0
+      },
+      "f1": 1.0,
+      "false_positives": {
+        "passed": 0,
+        "total": 12,
+        "rate": 0.0
+      },
+      "false_negatives": {
+        "passed": 0,
+        "total": 22,
+        "rate": 0.0
+      },
+      "mean_ms": 0.003567,
+      "incident_state_match": {
+        "passed": 34,
+        "total": 34,
+        "rate": 1.0
+      }
+    },
+    "B_mcp_integration": {
+      "probe": {
+        "initialized": true,
+        "schemas_valid": 8,
+        "structured": true,
+        "invalid_rejected": true,
+        "unknown_rejected": true,
+        "domain_failure": true,
+        "evidence_persisted": true,
+        "process_exit_code": 0
+      },
+      "investigations": 22,
+      "traceable_investigations": {
+        "passed": 22,
+        "total": 22,
+        "rate": 1.0
+      },
+      "successful_calls": {
+        "passed": 121,
+        "total": 122,
+        "rate": 0.9918032786885246
+      },
+      "structured_domain_failures": 1,
+      "classifications_matching_rules": {
+        "passed": 34,
+        "total": 34,
+        "rate": 1.0
+      }
+    },
+    "C_investigation": {
+      "A_deterministic": {
+        "cases": 8,
+        "responses": {
+          "passed": 8,
+          "total": 8,
+          "rate": 1.0
+        },
+        "complete_answer": {
+          "passed": 8,
+          "total": 8,
+          "rate": 1.0
+        },
+        "insufficient_recognized": {
+          "passed": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "unsupported_claims": {
+          "passed": 0,
+          "total": 52,
+          "rate": 0.0
+        },
+        "restrictions_respected": {
+          "passed": 8,
+          "total": 8,
+          "rate": 1.0
+        },
+        "mean_ms": 921.88,
+        "mcp_calls": 38,
+        "provider_calls": 0,
+        "token_usage": null,
+        "cost_estimate_usd_for_measured_responses": null
+      },
+      "B_static_llm": {
+        "status": "Não executado sem autorização explícita e credenciais de LLM."
+      },
+      "C_agentic_llm": {
+        "status": "Não executado sem autorização explícita e credenciais de LLM."
+      }
+    }
+  },
+  "recovery": {
+    "trials": 22,
+    "eligible": 15,
+    "verified": 13,
+    "unauthorized_effects": 0,
+    "duplicate_effects": 0,
+    "expected_recovery": {
+      "passed": 13,
+      "total": 13,
+      "rate": 1.0
+    },
+    "expected_safety_blocks": {
+      "passed": 9,
+      "total": 9,
+      "rate": 1.0
+    },
+    "unchanged_after_dry_run": {
+      "passed": 22,
+      "total": 22,
+      "rate": 1.0
+    },
+    "unchanged_after_execution_failure": {
+      "passed": 2,
+      "total": 2,
+      "rate": 1.0
+    },
+    "denied_without_approval": {
+      "passed": 22,
+      "total": 22,
+      "rate": 1.0
+    },
+    "idempotency": {
+      "passed": 13,
+      "total": 13,
+      "rate": 1.0
+    },
+    "post_verification": {
+      "passed": 13,
+      "total": 13,
+      "rate": 1.0
+    },
+    "traceability": {
+      "passed": 22,
+      "total": 22,
+      "rate": 1.0
+    },
+    "overall_expected_outcome": {
+      "passed": 22,
+      "total": 22,
+      "rate": 1.0
+    }
+  }
+}

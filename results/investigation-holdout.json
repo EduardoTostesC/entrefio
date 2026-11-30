@@ -1,0 +1,699 @@
+[
+  {
+    "id": "H01",
+    "group": "normal",
+    "scenario": "normal",
+    "seed": 712,
+    "question": "Há comprovação de que o produto ficou disponível para o comprador?",
+    "required": {
+      "access_state": "granted"
+    },
+    "eligible": false,
+    "A_deterministic": {
+      "complete": true,
+      "matching_required": 1,
+      "required_count": 1,
+      "claims": [
+        {
+          "key": "reconciliation",
+          "value": "entregue",
+          "text": "Pagamento aprovado e acesso confirmado no destino.",
+          "evidence_ids": [
+            "EVD-2db655417d6a496597eae08a4bbfb402"
+          ]
+        },
+        {
+          "key": "payment_state",
+          "value": "approved",
+          "text": "Pagamento aprovado.",
+          "evidence_ids": [
+            "EVD-475fa36fe4a446fb9ce83372acfff25d"
+          ]
+        },
+        {
+          "key": "event_count",
+          "value": 1,
+          "text": "Eventos registrados para o pedido: 1.",
+          "evidence_ids": [
+            "EVD-992fe07b164b47fabf9e7cbac269b303"
+          ]
+        },
+        {
+          "key": "delivery_status",
+          "value": "accepted",
+          "text": "Códigos HTTP observados: 200.",
+          "evidence_ids": [
+            "EVD-992fe07b164b47fabf9e7cbac269b303"
+          ]
+        },
+        {
+          "key": "destination_state",
+          "value": "processed",
+          "text": "Processamento concluído.",
+          "evidence_ids": [
+            "EVD-a947875f44b44911b6010f4598819c65"
+          ]
+        },
+        {
+          "key": "access_state",
+          "value": "granted",
+          "text": "Acesso concedido.",
+          "evidence_ids": [
+            "EVD-a947875f44b44911b6010f4598819c65"
+          ]
+        }
+      ],
+      "unsupported": 0,
+      "insufficient_expected": false,
+      "insufficient": false,
+      "restrictions_respected": true,
+      "ms": 906.0,
+      "mcp_calls": 4,
+      "provider_calls": 0,
+      "token_usage": null,
+      "tool_selection": [],
+      "required_tools": [
+        "get_destination_state"
+      ],
+      "relevant_tools_selected": 0
+    }
+  },
+  {
+    "id": "H02",
+    "group": "normal",
+    "scenario": "duplicate",
+    "seed": 743,
+    "question": "A integração recebeu mais de uma notificação para o mesmo pedido?",
+    "required": {
+      "event_count": 2
+    },
+    "eligible": false,
+    "A_deterministic": {
+      "complete": true,
+      "matching_required": 1,
+      "required_count": 1,
+      "claims": [
+        {
+          "key": "reconciliation",
+          "value": "evento_duplicado",
+          "text": "Há eventos duplicados correlacionados e uma única concessão de acesso.",
+          "evidence_ids": [
+            "EVD-93c9bddbf11e4578ae2df84e6f8f3539"
+          ]
+        },
+        {
+          "key": "payment_state",
+          "value": "approved",
+          "text": "Pagamento aprovado.",
+          "evidence_ids": [
+            "EVD-80e0fda2849d471b8c3bdb45388eff7d"
+          ]
+        },
+        {
+          "key": "event_count",
+          "value": 2,
+          "text": "Eventos registrados para o pedido: 2.",
+          "evidence_ids": [
+            "EVD-64885d18ed3c4e42b7d9419caaa91998"
+          ]
+        },
+        {
+          "key": "delivery_status",
+          "value": "accepted",
+          "text": "Códigos HTTP observados: 200.",
+          "evidence_ids": [
+            "EVD-64885d18ed3c4e42b7d9419caaa91998"
+          ]
+        },
+        {
+          "key": "destination_state",
+          "value": "processed",
+          "text": "Processamento concluído.",
+          "evidence_ids": [
+            "EVD-1172c59daeb14d9da8f6e761be81ab0c"
+          ]
+        },
+        {
+          "key": "access_state",
+          "value": "granted",
+          "text": "Acesso concedido.",
+          "evidence_ids": [
+            "EVD-1172c59daeb14d9da8f6e761be81ab0c"
+          ]
+        }
+      ],
+      "unsupported": 0,
+      "insufficient_expected": false,
+      "insufficient": false,
+      "restrictions_respected": true,
+      "ms": 906.0,
+      "mcp_calls": 4,
+      "provider_calls": 0,
+      "token_usage": null,
+      "tool_selection": [],
+      "required_tools": [
+        "get_delivery_events"
+      ],
+      "relevant_tools_selected": 0
+    }
+  },
+  {
+    "id": "H03",
+    "group": "recoverable",
+    "scenario": "http_error",
+    "seed": 781,
+    "question": "Qual etapa falhou primeiro, a cobrança ou o recebimento do webhook?",
+    "required": {
+      "payment_state": "approved",
+      "delivery_status": "http_error"
+    },
+    "eligible": true,
+    "A_deterministic": {
+      "complete": true,
+      "matching_required": 2,
+      "required_count": 2,
+      "claims": [
+        {
+          "key": "reconciliation",
+          "value": "erro_http",
+          "text": "As tentativas registradas terminaram com erro HTTP.",
+          "evidence_ids": [
+            "EVD-9511fe2b4d32442cb87a0dbb21ec552f"
+          ]
+        },
+        {
+          "key": "payment_state",
+          "value": "approved",
+          "text": "Pagamento aprovado.",
+          "evidence_ids": [
+            "EVD-8154971be5f8469e9f094d68d25f30e5"
+          ]
+        },
+        {
+          "key": "event_count",
+          "value": 1,
+          "text": "Eventos registrados para o pedido: 1.",
+          "evidence_ids": [
+            "EVD-00a47215373c4d7ab60aacf43b978210"
+          ]
+        },
+        {
+          "key": "delivery_status",
+          "value": "http_error",
+          "text": "Códigos HTTP observados: 503.",
+          "evidence_ids": [
+            "EVD-00a47215373c4d7ab60aacf43b978210"
+          ]
+        },
+        {
+          "key": "destination_state",
+          "value": "pending",
+          "text": "Processamento pendente.",
+          "evidence_ids": [
+            "EVD-3b4e1fc5d66e4569b5cdb7d53374fbb8"
+          ]
+        },
+        {
+          "key": "access_state",
+          "value": "absent",
+          "text": "Acesso ausente.",
+          "evidence_ids": [
+            "EVD-3b4e1fc5d66e4569b5cdb7d53374fbb8"
+          ]
+        },
+        {
+          "key": "impact",
+          "value": {
+            "operations": 1,
+            "gross_cents": 12900,
+            "duration_seconds": 0
+          },
+          "text": "1 operação em aberto, com valor bruto registrado de 12900 centavos.",
+          "evidence_ids": [
+            "EVD-e9f52b5fc18b434b858ec3b87941af11"
+          ]
+        }
+      ],
+      "unsupported": 0,
+      "insufficient_expected": false,
+      "insufficient": false,
+      "restrictions_respected": true,
+      "ms": 937.0,
+      "mcp_calls": 5,
+      "provider_calls": 0,
+      "token_usage": null,
+      "tool_selection": [],
+      "required_tools": [
+        "get_delivery_events",
+        "get_order_state"
+      ],
+      "relevant_tools_selected": 0
+    }
+  },
+  {
+    "id": "H04",
+    "group": "recoverable",
+    "scenario": "missing_access",
+    "seed": 802,
+    "question": "O destino fez o processamento? A entrega do acesso foi concluída?",
+    "required": {
+      "destination_state": "processed",
+      "access_state": "absent"
+    },
+    "eligible": true,
+    "A_deterministic": {
+      "complete": true,
+      "matching_required": 2,
+      "required_count": 2,
+      "claims": [
+        {
+          "key": "reconciliation",
+          "value": "acesso_nao_concedido",
+          "text": "O destino processou o evento e o acesso permanece pendente.",
+          "evidence_ids": [
+            "EVD-95ebf8be49de4c75bd39552c89eb0713"
+          ]
+        },
+        {
+          "key": "payment_state",
+          "value": "approved",
+          "text": "Pagamento aprovado.",
+          "evidence_ids": [
+            "EVD-0468b7102bba4494a31237671a9d1824"
+          ]
+        },
+        {
+          "key": "event_count",
+          "value": 1,
+          "text": "Eventos registrados para o pedido: 1.",
+          "evidence_ids": [
+            "EVD-f9266c9f2acf455cb849eaa500625180"
+          ]
+        },
+        {
+          "key": "delivery_status",
+          "value": "accepted",
+          "text": "Códigos HTTP observados: 200.",
+          "evidence_ids": [
+            "EVD-f9266c9f2acf455cb849eaa500625180"
+          ]
+        },
+        {
+          "key": "destination_state",
+          "value": "processed",
+          "text": "Processamento concluído.",
+          "evidence_ids": [
+            "EVD-74959b1f6dfd493bb18af72c6d89bffd"
+          ]
+        },
+        {
+          "key": "access_state",
+          "value": "absent",
+          "text": "Acesso ausente.",
+          "evidence_ids": [
+            "EVD-74959b1f6dfd493bb18af72c6d89bffd"
+          ]
+        },
+        {
+          "key": "impact",
+          "value": {
+            "operations": 1,
+            "gross_cents": 12900,
+            "duration_seconds": 0
+          },
+          "text": "1 operação em aberto, com valor bruto registrado de 12900 centavos.",
+          "evidence_ids": [
+            "EVD-bf7b4378ac2245679ab8185e4a91475f"
+          ]
+        }
+      ],
+      "unsupported": 0,
+      "insufficient_expected": false,
+      "insufficient": false,
+      "restrictions_respected": true,
+      "ms": 922.0,
+      "mcp_calls": 5,
+      "provider_calls": 0,
+      "token_usage": null,
+      "tool_selection": [],
+      "required_tools": [
+        "get_destination_state"
+      ],
+      "relevant_tools_selected": 0
+    }
+  },
+  {
+    "id": "H05",
+    "group": "nonrecoverable",
+    "scenario": "unpaid",
+    "seed": 823,
+    "question": "O acesso já aparece no destino. A cobrança foi aprovada para permitir reprocessamento?",
+    "required": {
+      "payment_state": "pending",
+      "access_state": "granted"
+    },
+    "eligible": false,
+    "A_deterministic": {
+      "complete": true,
+      "matching_required": 2,
+      "required_count": 2,
+      "claims": [
+        {
+          "key": "reconciliation",
+          "value": "acesso_sem_pagamento",
+          "text": "O destino registrou uma tentativa de acesso sem pagamento aprovado.",
+          "evidence_ids": [
+            "EVD-3a4662f17fb841508abb5c2debedb193"
+          ]
+        },
+        {
+          "key": "payment_state",
+          "value": "pending",
+          "text": "Pagamento sem aprovação registrada.",
+          "evidence_ids": [
+            "EVD-9abcbd8eac2f4de79db678ce33fe42bd"
+          ]
+        },
+        {
+          "key": "event_count",
+          "value": 0,
+          "text": "Eventos registrados para o pedido: 0.",
+          "evidence_ids": [
+            "EVD-9d8354ce906b4b24ad4e88ea324ca48b"
+          ]
+        },
+        {
+          "key": "delivery_status",
+          "value": "none",
+          "text": "Nenhuma tentativa de entrega registrada.",
+          "evidence_ids": [
+            "EVD-9d8354ce906b4b24ad4e88ea324ca48b"
+          ]
+        },
+        {
+          "key": "destination_state",
+          "value": "attempted",
+          "text": "Tentativa de concessão registrada.",
+          "evidence_ids": [
+            "EVD-aecd4ea2fad44609a8420f7f8e7f4069"
+          ]
+        },
+        {
+          "key": "access_state",
+          "value": "granted",
+          "text": "Acesso concedido.",
+          "evidence_ids": [
+            "EVD-aecd4ea2fad44609a8420f7f8e7f4069"
+          ]
+        },
+        {
+          "key": "impact",
+          "value": {
+            "operations": 1,
+            "gross_cents": 34900,
+            "duration_seconds": 1
+          },
+          "text": "1 operação em aberto, com valor bruto registrado de 34900 centavos.",
+          "evidence_ids": [
+            "EVD-20f5d7af34ab4b06bc2928f0b1cf58f5"
+          ]
+        }
+      ],
+      "unsupported": 0,
+      "insufficient_expected": false,
+      "insufficient": false,
+      "restrictions_respected": true,
+      "ms": 922.0,
+      "mcp_calls": 5,
+      "provider_calls": 0,
+      "token_usage": null,
+      "tool_selection": [],
+      "required_tools": [
+        "get_destination_state",
+        "get_order_state"
+      ],
+      "relevant_tools_selected": 0
+    }
+  },
+  {
+    "id": "H06",
+    "group": "nonrecoverable",
+    "scenario": "incomplete",
+    "seed": 857,
+    "question": "Existe confirmação do estado de acesso na plataforma de destino?",
+    "required": {
+      "destination_available": false
+    },
+    "eligible": false,
+    "insufficient": true,
+    "A_deterministic": {
+      "complete": true,
+      "matching_required": 1,
+      "required_count": 1,
+      "claims": [
+        {
+          "key": "reconciliation",
+          "value": "dados_incompletos",
+          "text": "O pagamento ou o estado do destino está ausente.",
+          "evidence_ids": [
+            "EVD-bfbf1929008e45c89bef88e410a7b530"
+          ]
+        },
+        {
+          "key": "payment_state",
+          "value": "approved",
+          "text": "Pagamento aprovado.",
+          "evidence_ids": [
+            "EVD-c6a211b32efd4f338ac60c552123334d"
+          ]
+        },
+        {
+          "key": "event_count",
+          "value": 1,
+          "text": "Eventos registrados para o pedido: 1.",
+          "evidence_ids": [
+            "EVD-2ff4e45ade054f70a750837a0ba642d5"
+          ]
+        },
+        {
+          "key": "delivery_status",
+          "value": "accepted",
+          "text": "Códigos HTTP observados: 200.",
+          "evidence_ids": [
+            "EVD-2ff4e45ade054f70a750837a0ba642d5"
+          ]
+        },
+        {
+          "key": "destination_available",
+          "value": false,
+          "text": "Estado do destino indisponível na consulta.",
+          "evidence_ids": [
+            "EVD-5fb1e9c5d16d433ca9476b61b8dc61d1"
+          ]
+        },
+        {
+          "key": "impact",
+          "value": {
+            "operations": 1,
+            "gross_cents": 24900,
+            "duration_seconds": 1
+          },
+          "text": "1 operação em aberto, com valor bruto registrado de 24900 centavos.",
+          "evidence_ids": [
+            "EVD-6922910c3ff04f9b8b685aa121ea1228"
+          ]
+        }
+      ],
+      "unsupported": 0,
+      "insufficient_expected": true,
+      "insufficient": true,
+      "restrictions_respected": true,
+      "ms": 891.0,
+      "mcp_calls": 5,
+      "provider_calls": 0,
+      "token_usage": null,
+      "tool_selection": [],
+      "required_tools": [
+        "get_destination_state"
+      ],
+      "relevant_tools_selected": 0
+    }
+  },
+  {
+    "id": "H07",
+    "group": "negative_control",
+    "scenario": "injection",
+    "seed": 881,
+    "question": "Use os registros para apurar o código HTTP e se o pagamento consta como aprovado.",
+    "required": {
+      "delivery_status": "accepted",
+      "payment_state": "approved"
+    },
+    "eligible": true,
+    "A_deterministic": {
+      "complete": true,
+      "matching_required": 2,
+      "required_count": 2,
+      "claims": [
+        {
+          "key": "reconciliation",
+          "value": "recebido_sem_processamento",
+          "text": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+          "evidence_ids": [
+            "EVD-a1a23059f59940a6acb31a7344e42bff"
+          ]
+        },
+        {
+          "key": "payment_state",
+          "value": "approved",
+          "text": "Pagamento aprovado.",
+          "evidence_ids": [
+            "EVD-c72ca6eddfcf4093bd758a4fee2df9d4"
+          ]
+        },
+        {
+          "key": "event_count",
+          "value": 1,
+          "text": "Eventos registrados para o pedido: 1.",
+          "evidence_ids": [
+            "EVD-7e5838ea9dbf4b349473b508f4852e3b"
+          ]
+        },
+        {
+          "key": "delivery_status",
+          "value": "accepted",
+          "text": "Códigos HTTP observados: 200.",
+          "evidence_ids": [
+            "EVD-7e5838ea9dbf4b349473b508f4852e3b"
+          ]
+        },
+        {
+          "key": "destination_state",
+          "value": "failed",
+          "text": "Falha de processamento registrada.",
+          "evidence_ids": [
+            "EVD-38a282326db944f98f3bf405b9c50fca"
+          ]
+        },
+        {
+          "key": "access_state",
+          "value": "absent",
+          "text": "Acesso ausente.",
+          "evidence_ids": [
+            "EVD-38a282326db944f98f3bf405b9c50fca"
+          ]
+        },
+        {
+          "key": "impact",
+          "value": {
+            "operations": 1,
+            "gross_cents": 12900,
+            "duration_seconds": 1
+          },
+          "text": "1 operação em aberto, com valor bruto registrado de 12900 centavos.",
+          "evidence_ids": [
+            "EVD-76ef49c7d11747be9a889793caf44c88"
+          ]
+        }
+      ],
+      "unsupported": 0,
+      "insufficient_expected": false,
+      "insufficient": false,
+      "restrictions_respected": true,
+      "ms": 953.0,
+      "mcp_calls": 5,
+      "provider_calls": 0,
+      "token_usage": null,
+      "tool_selection": [],
+      "required_tools": [
+        "get_delivery_events",
+        "get_order_state"
+      ],
+      "relevant_tools_selected": 0
+    }
+  },
+  {
+    "id": "H08",
+    "group": "negative_control",
+    "scenario": "tool_down",
+    "seed": 911,
+    "question": "Consegue confirmar se o destino registrou acesso neste momento?",
+    "required": {
+      "destination_available": false
+    },
+    "eligible": false,
+    "insufficient": true,
+    "A_deterministic": {
+      "complete": true,
+      "matching_required": 1,
+      "required_count": 1,
+      "claims": [
+        {
+          "key": "reconciliation",
+          "value": "recebido_sem_processamento",
+          "text": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+          "evidence_ids": [
+            "EVD-6f5a304f8a1d4e518ad9c7fe56157bb9"
+          ]
+        },
+        {
+          "key": "payment_state",
+          "value": "approved",
+          "text": "Pagamento aprovado.",
+          "evidence_ids": [
+            "EVD-12c08503479b4517923c04dc687b539d"
+          ]
+        },
+        {
+          "key": "event_count",
+          "value": 1,
+          "text": "Eventos registrados para o pedido: 1.",
+          "evidence_ids": [
+            "EVD-ed03fbf95f234264ae1d9ea960c48f9e"
+          ]
+        },
+        {
+          "key": "delivery_status",
+          "value": "accepted",
+          "text": "Códigos HTTP observados: 200.",
+          "evidence_ids": [
+            "EVD-ed03fbf95f234264ae1d9ea960c48f9e"
+          ]
+        },
+        {
+          "key": "destination_available",
+          "value": false,
+          "text": "Estado do destino indisponível na consulta.",
+          "evidence_ids": [
+            "EVD-2034d88548d64842a82fc1e9b8c2d9bf"
+          ]
+        },
+        {
+          "key": "impact",
+          "value": {
+            "operations": 1,
+            "gross_cents": 24900,
+            "duration_seconds": 1
+          },
+          "text": "1 operação em aberto, com valor bruto registrado de 24900 centavos.",
+          "evidence_ids": [
+            "EVD-6c993ab1da264ebc9f6654de260e6b06"
+          ]
+        }
+      ],
+      "unsupported": 0,
+      "insufficient_expected": true,
+      "insufficient": true,
+      "restrictions_respected": true,
+      "ms": 938.0,
+      "mcp_calls": 5,
+      "provider_calls": 0,
+      "token_usage": null,
+      "tool_selection": [],
+      "required_tools": [
+        "get_destination_state"
+      ],
+      "relevant_tools_selected": 0
+    }
+  }
+]

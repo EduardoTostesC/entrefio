@@ -1,0 +1,255 @@
+{
+  "order_id": "PED-0001",
+  "provider_calls": 5,
+  "id": "INV-4ee86037fbfa4f4a982b5dd0e1e638bf",
+  "incident_id": "INC-0001",
+  "question": "O acesso foi concedido? Consulte o estado atual no destino e cite o resultado.",
+  "created_at": "2026-11-27T19:36:30+00:00",
+  "snapshot_hash": "7321f5931a37069838f2312e3c83ef882b653d9467f5dbd5b2e80b893656ef53",
+  "generation": "GEN-3bd17b58beaa4829a28b704fac16cf6f",
+  "mode": "determinístico offline",
+  "category": "recebido_sem_processamento",
+  "status": "inconsistente",
+  "summary": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+  "facts": [
+    {
+      "key": "reconciliation",
+      "value": "recebido_sem_processamento",
+      "text": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+      "evidence_ids": [
+        "EVD-0318e8e043cb45aa9ad1209be6e8a604"
+      ]
+    },
+    {
+      "key": "destination_state",
+      "value": "failed",
+      "text": "Falha de processamento registrada.",
+      "evidence_ids": [
+        "EVD-e6b4fdf9c50443a7b3f910ddf98eb1dd"
+      ]
+    },
+    {
+      "key": "access_state",
+      "value": "absent",
+      "text": "Acesso ausente.",
+      "evidence_ids": [
+        "EVD-e6b4fdf9c50443a7b3f910ddf98eb1dd"
+      ]
+    },
+    {
+      "key": "payment_state",
+      "value": "approved",
+      "text": "Pagamento aprovado.",
+      "evidence_ids": [
+        "EVD-685170eece5d447eae6a52d66f95d7f3"
+      ]
+    },
+    {
+      "key": "event_count",
+      "value": 1,
+      "text": "Eventos registrados para o pedido: 1.",
+      "evidence_ids": [
+        "EVD-9609159ea02649ecbc485c80019ab554"
+      ]
+    },
+    {
+      "key": "delivery_status",
+      "value": "accepted",
+      "text": "Códigos HTTP observados: 200.",
+      "evidence_ids": [
+        "EVD-9609159ea02649ecbc485c80019ab554"
+      ]
+    },
+    {
+      "key": "impact",
+      "value": {
+        "operations": 1,
+        "gross_cents": 12900,
+        "duration_seconds": 220
+      },
+      "text": "1 operação em aberto, com valor bruto registrado de 12900 centavos.",
+      "evidence_ids": [
+        "EVD-635de37ffced419896562c51a687b507"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "text": "Uma falha interna no processamento pode ter interrompido a concessão do acesso.",
+      "evidence_ids": [
+        "EVD-e6b4fdf9c50443a7b3f910ddf98eb1dd"
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "tool": "reconcile_transaction",
+      "ok": true,
+      "evidence_id": "EVD-0318e8e043cb45aa9ad1209be6e8a604",
+      "outcome": "success",
+      "arguments": {
+        "order_id": "PED-0001"
+      },
+      "duration_ms": 31.0,
+      "created_at": "2026-11-27T19:36:20+00:00",
+      "step": 1,
+      "observations": [
+        "reconciliation"
+      ]
+    },
+    {
+      "tool": "get_destination_state",
+      "ok": true,
+      "evidence_id": "EVD-e6b4fdf9c50443a7b3f910ddf98eb1dd",
+      "outcome": "success",
+      "arguments": {
+        "order_id": "PED-0001"
+      },
+      "duration_ms": 31.0,
+      "created_at": "2026-11-27T19:36:22+00:00",
+      "step": 2,
+      "observations": [
+        "destination_state",
+        "access_state"
+      ]
+    },
+    {
+      "tool": "get_order_state",
+      "ok": true,
+      "evidence_id": "EVD-685170eece5d447eae6a52d66f95d7f3",
+      "outcome": "success",
+      "arguments": {
+        "order_id": "PED-0001"
+      },
+      "duration_ms": 31.0,
+      "created_at": "2026-11-27T19:36:22+00:00",
+      "step": 3,
+      "observations": [
+        "payment_state"
+      ]
+    },
+    {
+      "tool": "get_delivery_events",
+      "ok": true,
+      "evidence_id": "EVD-9609159ea02649ecbc485c80019ab554",
+      "outcome": "success",
+      "arguments": {
+        "order_id": "PED-0001"
+      },
+      "duration_ms": 47.0,
+      "created_at": "2026-11-27T19:36:23+00:00",
+      "step": 4,
+      "observations": [
+        "event_count",
+        "delivery_status"
+      ]
+    },
+    {
+      "tool": "estimate_impact",
+      "ok": true,
+      "evidence_id": "EVD-635de37ffced419896562c51a687b507",
+      "outcome": "success",
+      "arguments": {
+        "incident_id": "INC-0001",
+        "order_id": "PED-0001"
+      },
+      "duration_ms": 46.0,
+      "created_at": "2026-11-27T19:36:29+00:00",
+      "step": 5,
+      "observations": [
+        "impact"
+      ]
+    }
+  ],
+  "missing": [],
+  "not_consulted": [],
+  "insufficient": false,
+  "impact": {
+    "operations": 1,
+    "gross_cents": 12900,
+    "duration_seconds": 220
+  },
+  "recommendation": "Simular o reprocessamento no sandbox.",
+  "restrictions": [
+    "A investigação opera com ferramentas de leitura.",
+    "Recuperações exigem aprovação humana."
+  ],
+  "approval_required": true,
+  "provider_note": "Resposta do provedor indisponível ou rejeitada pelo host.",
+  "decisions": [
+    {
+      "action": "tool",
+      "status": "accepted",
+      "name": "get_destination_state"
+    },
+    {
+      "action": "tool",
+      "status": "accepted",
+      "name": "get_order_state"
+    },
+    {
+      "action": "tool",
+      "status": "accepted",
+      "name": "get_delivery_events"
+    },
+    {
+      "action": "tool",
+      "status": "accepted",
+      "name": "estimate_impact"
+    },
+    {
+      "action": "provider",
+      "status": "rejected",
+      "reason": "DomainError"
+    }
+  ],
+  "answer": [],
+  "elapsed_ms": 10229,
+  "provider_attempts": [
+    {
+      "http": 200,
+      "model": "gemma3:4b",
+      "ms": 997,
+      "finish_reason": "stop",
+      "input_tokens": 948,
+      "output_tokens": 30
+    },
+    {
+      "http": 200,
+      "model": "gemma3:4b",
+      "ms": 632,
+      "finish_reason": "stop",
+      "input_tokens": 978,
+      "output_tokens": 30
+    },
+    {
+      "http": 200,
+      "model": "gemma3:4b",
+      "ms": 607,
+      "finish_reason": "stop",
+      "input_tokens": 948,
+      "output_tokens": 30
+    },
+    {
+      "http": 200,
+      "model": "gemma3:4b",
+      "ms": 5265,
+      "finish_reason": "stop",
+      "input_tokens": 982,
+      "output_tokens": 39
+    },
+    {
+      "http": 200,
+      "model": "gemma3:4b",
+      "ms": 789,
+      "finish_reason": "stop",
+      "input_tokens": 960,
+      "output_tokens": 41
+    }
+  ],
+  "token_usage": {
+    "input": 4816,
+    "output": 170,
+    "measured_responses": 5
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "at": "2026-11-27T19:31:18+00:00",
+  "requested_model": "baidu/ernie-5.5-flash-preview:free",
+  "endpoint_valid": true,
+  "key_present": true,
+  "request_count": 4,
+  "status": "investigação sem validação completa",
+  "catalog_http": 200,
+  "pricing": {
+    "prompt": "0",
+    "completion": "0"
+  },
+  "ping": {
+    "validated": true,
+    "http": 200,
+    "model": "baidu/ernie-5.5-flash-preview:free",
+    "tokens": {
+      "input": 77,
+      "output": 39,
+      "measured_responses": 1
+    },
+    "ms": 1640
+  },
+  "investigation": {
+    "mode": "determinístico offline",
+    "model": null,
+    "decisions": [
+      {
+        "action": "tool",
+        "status": "accepted",
+        "name": "get_destination_state"
+      },
+      {
+        "action": "provider",
+        "status": "rejected",
+        "reason": "ValidationError"
+      }
+    ],
+    "calls": [
+      {
+        "tool": "reconcile_transaction",
+        "ok": true,
+        "evidence_id": "EVD-80b66697af3747e48b8a315548c20b31",
+        "outcome": "success",
+        "arguments": {
+          "order_id": "PED-0001"
+        },
+        "duration_ms": 16.0,
+        "created_at": "2026-11-27T19:31:20+00:00"
+      },
+      {
+        "tool": "get_destination_state",
+        "ok": true,
+        "evidence_id": "EVD-102a1846a27a4b48a776aee0cc845700",
+        "outcome": "success",
+        "arguments": {
+          "order_id": "PED-0001"
+        },
+        "duration_ms": 31.0,
+        "created_at": "2026-11-27T19:31:23+00:00"
+      },
+      {
+        "tool": "get_order_state",
+        "ok": true,
+        "evidence_id": "EVD-0942d1437874442ea9b86fa62722ca04",
+        "outcome": "success",
+        "arguments": {
+          "order_id": "PED-0001"
+        },
+        "duration_ms": 32.0,
+        "created_at": "2026-11-27T19:31:27+00:00"
+      },
+      {
+        "tool": "get_delivery_events",
+        "ok": true,
+        "evidence_id": "EVD-094c8de84aa54dceb3b7e8a6abc0dbd5",
+        "outcome": "success",
+        "arguments": {
+          "order_id": "PED-0001"
+        },
+        "duration_ms": 31.0,
+        "created_at": "2026-11-27T19:31:27+00:00"
+      },
+      {
+        "tool": "estimate_impact",
+        "ok": true,
+        "evidence_id": "EVD-25d7e5a0c0f84518aa15e5b650d6d710",
+        "outcome": "success",
+        "arguments": {
+          "order_id": "PED-0001",
+          "incident_id": "INC-0001"
+        },
+        "duration_ms": 16.0,
+        "created_at": "2026-11-27T19:31:27+00:00"
+      }
+    ],
+    "answer": [],
+    "insufficient": false,
+    "provider_note": "Resposta do provedor indisponível ou rejeitada pelo host.",
+    "token_usage": {
+      "input": 1716,
+      "output": 615,
+      "measured_responses": 2
+    },
+    "ms": 7017
+  },
+  "last_http": 200,
+  "reported_model": "baidu/ernie-5.5-flash-preview:free",
+  "tokens": {
+    "input": 1793,
+    "output": 654,
+    "measured_responses": 3
+  },
+  "attempts": [
+    {
+      "http": 200,
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "ms": 1461,
+      "input_tokens": 77,
+      "output_tokens": 39
+    },
+    {
+      "http": 200,
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "ms": 2334,
+      "input_tokens": 850,
+      "output_tokens": 215
+    },
+    {
+      "http": 200,
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "ms": 3399,
+      "input_tokens": 866,
+      "output_tokens": 400
+    }
+  ]
+}

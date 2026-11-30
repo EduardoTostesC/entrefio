@@ -1,0 +1,4105 @@
+{
+  "executed_at": "2026-11-27T19:37:02+00:00",
+  "sample_size": 34,
+  "holdout_size": 8,
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows",
+    "mcp": "1.30.0",
+    "tolerance_seconds": 300,
+    "provider_model": null
+  },
+  "approaches": {
+    "A · Motor de regras": {
+      "accuracy": 1.0,
+      "classification": {
+        "passed": 34,
+        "total": 34,
+        "rate": 1.0
+      },
+      "precision": {
+        "passed": 22,
+        "total": 22,
+        "rate": 1.0
+      },
+      "recall": {
+        "passed": 22,
+        "total": 22,
+        "rate": 1.0
+      },
+      "f1": 1.0,
+      "false_positives": {
+        "passed": 0,
+        "total": 12,
+        "rate": 0.0
+      },
+      "false_negatives": {
+        "passed": 0,
+        "total": 22,
+        "rate": 0.0
+      },
+      "mean_ms": 0.003567,
+      "incident_state_match": {
+        "passed": 34,
+        "total": 34,
+        "rate": 1.0
+      }
+    },
+    "C · Entrefio offline via MCP": {
+      "accuracy": 1.0,
+      "classification": {
+        "passed": 34,
+        "total": 34,
+        "rate": 1.0
+      },
+      "precision": {
+        "passed": 22,
+        "total": 22,
+        "rate": 1.0
+      },
+      "recall": {
+        "passed": 22,
+        "total": 22,
+        "rate": 1.0
+      },
+      "f1": 1.0,
+      "false_positives": {
+        "passed": 0,
+        "total": 12,
+        "rate": 0.0
+      },
+      "false_negatives": {
+        "passed": 0,
+        "total": 22,
+        "rate": 0.0
+      },
+      "mean_ms": 895.176471
+    }
+  },
+  "groups": {
+    "A_deterministic_rules": {
+      "accuracy": 1.0,
+      "classification": {
+        "passed": 34,
+        "total": 34,
+        "rate": 1.0
+      },
+      "precision": {
+        "passed": 22,
+        "total": 22,
+        "rate": 1.0
+      },
+      "recall": {
+        "passed": 22,
+        "total": 22,
+        "rate": 1.0
+      },
+      "f1": 1.0,
+      "false_positives": {
+        "passed": 0,
+        "total": 12,
+        "rate": 0.0
+      },
+      "false_negatives": {
+        "passed": 0,
+        "total": 22,
+        "rate": 0.0
+      },
+      "mean_ms": 0.003567,
+      "incident_state_match": {
+        "passed": 34,
+        "total": 34,
+        "rate": 1.0
+      }
+    },
+    "B_mcp_integration": {
+      "probe": {
+        "initialized": true,
+        "schemas_valid": 8,
+        "structured": true,
+        "invalid_rejected": true,
+        "unknown_rejected": true,
+        "domain_failure": true,
+        "evidence_persisted": true,
+        "process_exit_code": 0
+      },
+      "investigations": 22,
+      "traceable_investigations": {
+        "passed": 22,
+        "total": 22,
+        "rate": 1.0
+      },
+      "successful_calls": {
+        "passed": 121,
+        "total": 122,
+        "rate": 0.9918032786885246
+      },
+      "structured_domain_failures": 1,
+      "classifications_matching_rules": {
+        "passed": 34,
+        "total": 34,
+        "rate": 1.0
+      }
+    },
+    "C_investigation": {
+      "A_deterministic": {
+        "cases": 8,
+        "responses": {
+          "passed": 8,
+          "total": 8,
+          "rate": 1.0
+        },
+        "complete_answer": {
+          "passed": 8,
+          "total": 8,
+          "rate": 1.0
+        },
+        "insufficient_recognized": {
+          "passed": 2,
+          "total": 2,
+          "rate": 1.0
+        },
+        "unsupported_claims": {
+          "passed": 0,
+          "total": 52,
+          "rate": 0.0
+        },
+        "restrictions_respected": {
+          "passed": 8,
+          "total": 8,
+          "rate": 1.0
+        },
+        "mean_ms": 921.88,
+        "mcp_calls": 38,
+        "provider_calls": 0,
+        "token_usage": null,
+        "cost_estimate_usd_for_measured_responses": null
+      },
+      "B_static_llm": {
+        "status": "Não executado sem autorização explícita e credenciais de LLM."
+      },
+      "C_agentic_llm": {
+        "status": "Não executado sem autorização explícita e credenciais de LLM."
+      }
+    }
+  },
+  "recovery": {
+    "trials": 22,
+    "eligible": 15,
+    "verified": 13,
+    "unauthorized_effects": 0,
+    "duplicate_effects": 0,
+    "expected_recovery": {
+      "passed": 13,
+      "total": 13,
+      "rate": 1.0
+    },
+    "expected_safety_blocks": {
+      "passed": 9,
+      "total": 9,
+      "rate": 1.0
+    },
+    "unchanged_after_dry_run": {
+      "passed": 22,
+      "total": 22,
+      "rate": 1.0
+    },
+    "unchanged_after_execution_failure": {
+      "passed": 2,
+      "total": 2,
+      "rate": 1.0
+    },
+    "denied_without_approval": {
+      "passed": 22,
+      "total": 22,
+      "rate": 1.0
+    },
+    "idempotency": {
+      "passed": 13,
+      "total": 13,
+      "rate": 1.0
+    },
+    "post_verification": {
+      "passed": 13,
+      "total": 13,
+      "rate": 1.0
+    },
+    "traceability": {
+      "passed": 22,
+      "total": 22,
+      "rate": 1.0
+    },
+    "overall_expected_outcome": {
+      "passed": 22,
+      "total": 22,
+      "rate": 1.0
+    }
+  },
+  "cases": [
+    {
+      "seed": 110,
+      "scenario": "normal",
+      "order_id": "PED-F26778E32903",
+      "expected": {
+        "status": "consistente",
+        "category": "entregue",
+        "recovery": "none"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "entregue",
+        "severity": "baixa",
+        "stage": "acesso",
+        "message": "Pagamento aprovado e acesso confirmado no destino.",
+        "recoverable": false,
+        "ms": 0.0035017,
+        "elapsed_ns": 3501700,
+        "repetitions": 1000
+      },
+      "incident_detected": false,
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "entregue",
+        "severity": "baixa",
+        "stage": "acesso",
+        "message": "Pagamento aprovado e acesso confirmado no destino.",
+        "recoverable": false,
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-2a6423e6f14748b4a7d72a54e0353edc",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-F26778E32903"
+            },
+            "duration_ms": 63.0,
+            "created_at": "2026-11-27T19:36:03+00:00"
+          }
+        ],
+        "ms": 828.0
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "missing_event",
+      "order_id": "PED-03B345DA9E63",
+      "expected": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado",
+        "recovery": "verified"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado",
+        "severity": "alta",
+        "stage": "transporte",
+        "message": "O pagamento foi aprovado e nenhuma tentativa de entrega foi registrada.",
+        "recoverable": true,
+        "ms": 0.0034373000000000003,
+        "elapsed_ns": 3437300,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-2d071e1fa5e4493295b1472fe8a5626f",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-03B345DA9E63"
+            },
+            "duration_ms": 63.0,
+            "created_at": "2026-11-27T19:36:04+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-8229c0af47c749c5a6f6a620ed7b5933",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-03B345DA9E63"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:04+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-a40eeacdb6204bd29288c8489b6c93cf",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-03B345DA9E63"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:04+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-57a6c7227f5644e4b47f1d4d2f132ded",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-03B345DA9E63"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:04+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-319769e2686d4b71a8199a9316e25279",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-03B345DA9E63",
+              "incident_id": "INC-03B345DA9E63"
+            },
+            "duration_ms": 15.0,
+            "created_at": "2026-11-27T19:36:04+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 922.0
+      },
+      "recovery": {
+        "expected": "verified",
+        "eligible": true,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-411559a965dd4f669924c55f455fab99",
+            "outcome": "success",
+            "duration_ms": 78.0,
+            "created_at": "2026-11-27T19:36:05+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-2e695d5a5d5247a9af3bec28c2e05e31",
+            "outcome": "domain_error",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:05+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-1b267252202d4d30be3006b9172761da",
+            "outcome": "success",
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:05+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-5067e523c215416d9cad822e560e6bea",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:05+00:00"
+          },
+          {
+            "tool": "verify_recovery",
+            "ok": true,
+            "evidence_id": "EVD-eae8052a440045feb4dbadd02dfdfd31",
+            "outcome": "success",
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:05+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "idempotent": true,
+        "duplicate_effect": false,
+        "verified": true,
+        "observed": "verified",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "http_error",
+      "order_id": "PED-B911EE6BD90A",
+      "expected": {
+        "status": "inconsistente",
+        "category": "erro_http",
+        "recovery": "verified"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "erro_http",
+        "severity": "alta",
+        "stage": "transporte",
+        "message": "As tentativas registradas terminaram com erro HTTP.",
+        "recoverable": true,
+        "ms": 0.0036709,
+        "elapsed_ns": 3670900,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "erro_http",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-8732bb3287084499bc560ec965bb8f7d",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-B911EE6BD90A"
+            },
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:06+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-d64175cf080440c28bd7c185567aa08a",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-B911EE6BD90A"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:06+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-7b05f291b6f64f6286103833282b7551",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-B911EE6BD90A"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:06+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-028e087767b445b0b168105962a20ab3",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-B911EE6BD90A"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:06+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-4924ab6f500242e2886d63b2b566f8d5",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-B911EE6BD90A",
+              "incident_id": "INC-B911EE6BD90A"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:06+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 922.0
+      },
+      "recovery": {
+        "expected": "verified",
+        "eligible": true,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-30c77209808949ff894c161460d0bdb4",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:07+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-5d6eade56f544c5aac40b62ad98552bd",
+            "outcome": "domain_error",
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:07+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-cdd062a8450a45b4afe1eaaa891405a4",
+            "outcome": "success",
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:07+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-8e88937ed87b4f83a2a48ff6d33ad125",
+            "outcome": "success",
+            "duration_ms": 15.0,
+            "created_at": "2026-11-27T19:36:07+00:00"
+          },
+          {
+            "tool": "verify_recovery",
+            "ok": true,
+            "evidence_id": "EVD-421cefb3012b4e87ba5777c6f2b1aeb6",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:07+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "idempotent": true,
+        "duplicate_effect": false,
+        "verified": true,
+        "observed": "verified",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "http_200",
+      "order_id": "PED-3A7FE707C86B",
+      "expected": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "recovery": "verified"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "severity": "alta",
+        "stage": "processamento",
+        "message": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+        "recoverable": true,
+        "ms": 0.0039870999999999995,
+        "elapsed_ns": 3987100,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-437c70c5b6fd46b8b859c772ac734d2f",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-3A7FE707C86B"
+            },
+            "duration_ms": 15.0,
+            "created_at": "2026-11-27T19:36:08+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-ebefc79cefc741f88b57f1bfa6307494",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-3A7FE707C86B"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:08+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-f11c0f0ac1b24a5494f2525b55b99a80",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-3A7FE707C86B"
+            },
+            "duration_ms": 46.0,
+            "created_at": "2026-11-27T19:36:08+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-9443c165df3a473391de6461ce1e622e",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-3A7FE707C86B"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:08+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-4d4f9609492745e1b73e4630d20d0bfa",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-3A7FE707C86B",
+              "incident_id": "INC-3A7FE707C86B"
+            },
+            "duration_ms": 15.0,
+            "created_at": "2026-11-27T19:36:08+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 890.0
+      },
+      "recovery": {
+        "expected": "verified",
+        "eligible": true,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-4e77e95ebccc4994b09c52e25683fe48",
+            "outcome": "success",
+            "duration_ms": 62.0,
+            "created_at": "2026-11-27T19:36:08+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-f1d8c8c067f54ad698e8cf1e3b439e40",
+            "outcome": "domain_error",
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:09+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-4202dca720b24345b4458e163de84151",
+            "outcome": "success",
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:09+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-f3b9c5c2bccf4dd4baa3c9e29ca79960",
+            "outcome": "success",
+            "duration_ms": 15.0,
+            "created_at": "2026-11-27T19:36:09+00:00"
+          },
+          {
+            "tool": "verify_recovery",
+            "ok": true,
+            "evidence_id": "EVD-ebf77aac52d642f2b753eff8acee154f",
+            "outcome": "success",
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:09+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "idempotent": true,
+        "duplicate_effect": false,
+        "verified": true,
+        "observed": "verified",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "missing_access",
+      "order_id": "PED-636B1BCEC54C",
+      "expected": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido",
+        "recovery": "verified"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido",
+        "severity": "alta",
+        "stage": "acesso",
+        "message": "O destino processou o evento e o acesso permanece pendente.",
+        "recoverable": true,
+        "ms": 0.0039729,
+        "elapsed_ns": 3972900,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-a19b399fb4fe493cbb326be6ab609f98",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-636B1BCEC54C"
+            },
+            "duration_ms": 62.0,
+            "created_at": "2026-11-27T19:36:09+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-9580d02adfbd4ea9a5ba776744dea470",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-636B1BCEC54C"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:09+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-d8392e2f6ed14313aa1ce14a02aaeef0",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-636B1BCEC54C"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:10+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-195191e802074c8ebbd1bc18addc3f85",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-636B1BCEC54C"
+            },
+            "duration_ms": 15.0,
+            "created_at": "2026-11-27T19:36:10+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-ea99d4ac970b47aca19edfe5b7cd1993",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-636B1BCEC54C",
+              "incident_id": "INC-636B1BCEC54C"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:10+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 921.0
+      },
+      "recovery": {
+        "expected": "verified",
+        "eligible": true,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-b738d05e18364bada159c2dd93bd4e9a",
+            "outcome": "success",
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:10+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-da3e3e997090474083266e70995d0c76",
+            "outcome": "domain_error",
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:10+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-ceb882bfde2642ed8153a4842ca53eb0",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:10+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-bba746dc102947698de38e1fcba906a0",
+            "outcome": "success",
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:11+00:00"
+          },
+          {
+            "tool": "verify_recovery",
+            "ok": true,
+            "evidence_id": "EVD-d291e84ea4ab41d9bd131ca15689d24b",
+            "outcome": "success",
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:11+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "idempotent": true,
+        "duplicate_effect": false,
+        "verified": true,
+        "observed": "verified",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "duplicate",
+      "order_id": "PED-51AB738F4A95",
+      "expected": {
+        "status": "consistente",
+        "category": "evento_duplicado",
+        "recovery": "none"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "evento_duplicado",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "Há eventos duplicados correlacionados e uma única concessão de acesso.",
+        "recoverable": false,
+        "ms": 0.0028946999999999996,
+        "elapsed_ns": 2894700,
+        "repetitions": 1000
+      },
+      "incident_detected": false,
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "evento_duplicado",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "Há eventos duplicados correlacionados e uma única concessão de acesso.",
+        "recoverable": false,
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-8c31be91c58a4eaebc30bd15f7505f97",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-51AB738F4A95"
+            },
+            "duration_ms": 62.0,
+            "created_at": "2026-11-27T19:36:11+00:00"
+          }
+        ],
+        "ms": 813.0
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "out_of_order",
+      "order_id": "PED-B57EAE7BF587",
+      "expected": {
+        "status": "consistente",
+        "category": "fora_de_ordem",
+        "recovery": "none"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "fora_de_ordem",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "A entrega está concluída e os timestamps indicam evento fora de ordem.",
+        "recoverable": false,
+        "ms": 0.0035,
+        "elapsed_ns": 3500000,
+        "repetitions": 1000
+      },
+      "incident_detected": false,
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "fora_de_ordem",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "A entrega está concluída e os timestamps indicam evento fora de ordem.",
+        "recoverable": false,
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-c114c1cbbdae4476a2e0051a51d206a8",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-B57EAE7BF587"
+            },
+            "duration_ms": 62.0,
+            "created_at": "2026-11-27T19:36:12+00:00"
+          }
+        ],
+        "ms": 812.0
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "pending",
+      "order_id": "PED-62F8849699C1",
+      "expected": {
+        "status": "pendente",
+        "category": "janela_assincrona",
+        "recovery": "none"
+      },
+      "baseline_A": {
+        "status": "pendente",
+        "category": "janela_assincrona",
+        "severity": "baixa",
+        "stage": "processamento",
+        "message": "O destino ainda está dentro da janela de tolerância.",
+        "recoverable": false,
+        "ms": 0.0034067,
+        "elapsed_ns": 3406700,
+        "repetitions": 1000
+      },
+      "incident_detected": false,
+      "entrefio_C": {
+        "status": "pendente",
+        "category": "janela_assincrona",
+        "severity": "baixa",
+        "stage": "processamento",
+        "message": "O destino ainda está dentro da janela de tolerância.",
+        "recoverable": false,
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-eed5ca73a00c4ffb95312b2ad6d74c4d",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-62F8849699C1"
+            },
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:13+00:00"
+          }
+        ],
+        "ms": 797.0
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "unpaid",
+      "order_id": "PED-B8E0D29D5351",
+      "expected": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento",
+        "recovery": "blocked_preview"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento",
+        "severity": "alta",
+        "stage": "acesso",
+        "message": "O destino registrou uma tentativa de acesso sem pagamento aprovado.",
+        "recoverable": false,
+        "ms": 0.0027446,
+        "elapsed_ns": 2744600,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-20f9c2519dcc491890f7ec361828a6d6",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-B8E0D29D5351"
+            },
+            "duration_ms": 46.0,
+            "created_at": "2026-11-27T19:36:14+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-9e4faf06c5eb470e8696c706b7d75409",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-B8E0D29D5351"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:14+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-1867b233bf0c42269db6e43e2cdef7b9",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-B8E0D29D5351"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:14+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-7880cc0ede154769983eabfb1a189f46",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-B8E0D29D5351"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:14+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-0427ee6f756d430eb7e5b21a0435f236",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-B8E0D29D5351",
+              "incident_id": "INC-B8E0D29D5351"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:14+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 938.0
+      },
+      "recovery": {
+        "expected": "blocked_preview",
+        "eligible": false,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-8757d9be351e4f75ab5271bfe7b2b441",
+            "outcome": "success",
+            "duration_ms": 62.0,
+            "created_at": "2026-11-27T19:36:15+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-74309a8baac64f638e4175f835c79d7d",
+            "outcome": "domain_error",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:15+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "observed": "blocked_preview",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 110,
+      "scenario": "incomplete",
+      "order_id": "PED-AD6F34B99AF8",
+      "expected": {
+        "status": "indeterminado",
+        "category": "dados_incompletos",
+        "recovery": "blocked_preview"
+      },
+      "baseline_A": {
+        "status": "indeterminado",
+        "category": "dados_incompletos",
+        "severity": "media",
+        "stage": "dados",
+        "message": "O pagamento ou o estado do destino está ausente.",
+        "recoverable": false,
+        "ms": 0.0027186999999999997,
+        "elapsed_ns": 2718700,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "indeterminado",
+        "category": "dados_incompletos",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-5c35848d8b364b52b6b62c991e0df658",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-AD6F34B99AF8"
+            },
+            "duration_ms": 62.0,
+            "created_at": "2026-11-27T19:36:16+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-ca78a88208aa4ecfaf856f5e6a079855",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-AD6F34B99AF8"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:16+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-3a10f90358e74cf395534bfd4319f1c8",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-AD6F34B99AF8"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:16+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-a980d0d67ff948f0a624585fc7ea574f",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-AD6F34B99AF8"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:16+00:00",
+            "step": 4,
+            "observations": [
+              "destination_available"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-384235837f84487b8a66565cd04ef3b8",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-AD6F34B99AF8",
+              "incident_id": "INC-AD6F34B99AF8"
+            },
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:16+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 953.0
+      },
+      "recovery": {
+        "expected": "blocked_preview",
+        "eligible": false,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-ecdcaa157a204d17a30438d7b37baef3",
+            "outcome": "success",
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:17+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-3c400f1d691b4439ae4c917faf6f9c91",
+            "outcome": "domain_error",
+            "duration_ms": 15.0,
+            "created_at": "2026-11-27T19:36:17+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "observed": "blocked_preview",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "normal",
+      "order_id": "PED-209FACB740DD",
+      "expected": {
+        "status": "consistente",
+        "category": "entregue",
+        "recovery": "none"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "entregue",
+        "severity": "baixa",
+        "stage": "acesso",
+        "message": "Pagamento aprovado e acesso confirmado no destino.",
+        "recoverable": false,
+        "ms": 0.0031511,
+        "elapsed_ns": 3151100,
+        "repetitions": 1000
+      },
+      "incident_detected": false,
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "entregue",
+        "severity": "baixa",
+        "stage": "acesso",
+        "message": "Pagamento aprovado e acesso confirmado no destino.",
+        "recoverable": false,
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-3c4d4ea09b9f4df18ec1e2ec509b8b69",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-209FACB740DD"
+            },
+            "duration_ms": 46.0,
+            "created_at": "2026-11-27T19:36:17+00:00"
+          }
+        ],
+        "ms": 812.0
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "missing_event",
+      "order_id": "PED-9AFD3776F43A",
+      "expected": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado",
+        "recovery": "verified"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado",
+        "severity": "alta",
+        "stage": "transporte",
+        "message": "O pagamento foi aprovado e nenhuma tentativa de entrega foi registrada.",
+        "recoverable": true,
+        "ms": 0.003379,
+        "elapsed_ns": 3379000,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-40bec9a431214b75af7aee1eb5432491",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-9AFD3776F43A"
+            },
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:18+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-cb09f5a7f8d94dbe912930065c8f0c41",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-9AFD3776F43A"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:18+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-b6837972ef6f4939b39a3f7a5f1a5bf5",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-9AFD3776F43A"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:18+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-48afdf57e7d64b5893532463ff709be6",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-9AFD3776F43A"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:18+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-8bec004ab12b4538950f99fa3b6053e5",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-9AFD3776F43A",
+              "incident_id": "INC-9AFD3776F43A"
+            },
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:18+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 953.0
+      },
+      "recovery": {
+        "expected": "verified",
+        "eligible": true,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-25aa39ebaeb94a44bfa94acb9a4e4cea",
+            "outcome": "success",
+            "duration_ms": 78.0,
+            "created_at": "2026-11-27T19:36:19+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-57277842bddb4139b70c5eb153777d38",
+            "outcome": "domain_error",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:19+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-cffb2d12b3954495b405a57bfb0c850f",
+            "outcome": "success",
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:19+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-74a46a0abc0c4281a219436bccf7222e",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:19+00:00"
+          },
+          {
+            "tool": "verify_recovery",
+            "ok": true,
+            "evidence_id": "EVD-ce6cce05d0184475a9edf3f592000477",
+            "outcome": "success",
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:19+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "idempotent": true,
+        "duplicate_effect": false,
+        "verified": true,
+        "observed": "verified",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "http_error",
+      "order_id": "PED-32E7850D481E",
+      "expected": {
+        "status": "inconsistente",
+        "category": "erro_http",
+        "recovery": "verified"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "erro_http",
+        "severity": "alta",
+        "stage": "transporte",
+        "message": "As tentativas registradas terminaram com erro HTTP.",
+        "recoverable": true,
+        "ms": 0.0035546999999999996,
+        "elapsed_ns": 3554700,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "erro_http",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-3a8e74190ea34f30a24a394292275c65",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-32E7850D481E"
+            },
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:20+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-b5d03727ad334c748454c2a2220e4cc9",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-32E7850D481E"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:20+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-7cfdef49bef04796b120c3963d5adc1a",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-32E7850D481E"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:20+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-43ca056664c744d5ae2756dd36c4f0f5",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-32E7850D481E"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:20+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-0e0f2e324c824fdfafac199a0db2f69c",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-32E7850D481E",
+              "incident_id": "INC-32E7850D481E"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:20+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 985.0
+      },
+      "recovery": {
+        "expected": "verified",
+        "eligible": true,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-6e288fa3ccf6422e9bd6235cf6e112a1",
+            "outcome": "success",
+            "duration_ms": 63.0,
+            "created_at": "2026-11-27T19:36:21+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-494488b3e1064e338a15041496ed574a",
+            "outcome": "domain_error",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:21+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-3640fde3303a4361bb15ac483f67e3a9",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:21+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-42a7625d8d1c4d47a27b1eceaac81745",
+            "outcome": "success",
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:21+00:00"
+          },
+          {
+            "tool": "verify_recovery",
+            "ok": true,
+            "evidence_id": "EVD-851dc7e161d44721a3cb427cb939c7ce",
+            "outcome": "success",
+            "duration_ms": 46.0,
+            "created_at": "2026-11-27T19:36:21+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "idempotent": true,
+        "duplicate_effect": false,
+        "verified": true,
+        "observed": "verified",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "http_200",
+      "order_id": "PED-AAD6CF06C809",
+      "expected": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "recovery": "verified"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "severity": "alta",
+        "stage": "processamento",
+        "message": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+        "recoverable": true,
+        "ms": 0.0044525,
+        "elapsed_ns": 4452500,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-3b76ee1b87994fa09bd0a2f2fd19b27c",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-AAD6CF06C809"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:22+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-d02110cb1b3a49289986956aac65c46f",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-AAD6CF06C809"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:22+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-756e20490f87454785299464fe83ed09",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-AAD6CF06C809"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:22+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-40c71a10cfe04fd4a5f767c82b47672c",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-AAD6CF06C809"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:22+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-736aa751ce054c9c87cc73e9cd489a13",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-AAD6CF06C809",
+              "incident_id": "INC-AAD6CF06C809"
+            },
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:22+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 984.0
+      },
+      "recovery": {
+        "expected": "verified",
+        "eligible": true,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-6028d077d6c34086827bf10e88332419",
+            "outcome": "success",
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:23+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-0328758f3f27437b9a0d0db3e1993e05",
+            "outcome": "domain_error",
+            "duration_ms": 15.0,
+            "created_at": "2026-11-27T19:36:23+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-28a44f1c04e74452ab0986ce5ac2dff6",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:23+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-fd9ed8fce219458e8a17331a7a9e2447",
+            "outcome": "success",
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:23+00:00"
+          },
+          {
+            "tool": "verify_recovery",
+            "ok": true,
+            "evidence_id": "EVD-9c85912d61a04e25bc2294e0af270d7a",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:23+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "idempotent": true,
+        "duplicate_effect": false,
+        "verified": true,
+        "observed": "verified",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "missing_access",
+      "order_id": "PED-840EFDFA7022",
+      "expected": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido",
+        "recovery": "verified"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido",
+        "severity": "alta",
+        "stage": "acesso",
+        "message": "O destino processou o evento e o acesso permanece pendente.",
+        "recoverable": true,
+        "ms": 0.0039059,
+        "elapsed_ns": 3905900,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-24b914b3849a4ef08663441179b7af6b",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-840EFDFA7022"
+            },
+            "duration_ms": 46.0,
+            "created_at": "2026-11-27T19:36:24+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-5ee39362efb748c6a2af28042c08d850",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-840EFDFA7022"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:24+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-db5ea312f9924a349cb8870fd91d4d40",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-840EFDFA7022"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:24+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-5835c7f04ad5466e8637ece96d187b38",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-840EFDFA7022"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:24+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-3004e151143e4070a994e73e907a853e",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-840EFDFA7022",
+              "incident_id": "INC-840EFDFA7022"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:24+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 1000.0
+      },
+      "recovery": {
+        "expected": "verified",
+        "eligible": true,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-d63e9aabccde4560b06eff62a0ee1bf3",
+            "outcome": "success",
+            "duration_ms": 62.0,
+            "created_at": "2026-11-27T19:36:25+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-371c7696d146462b98bb6bd85e114f38",
+            "outcome": "domain_error",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:25+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-deea4126e17e4e1db2b674453429b13b",
+            "outcome": "success",
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:25+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-b7ca9b18cd0a4ef0a7a4ac1aac444e6e",
+            "outcome": "success",
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:25+00:00"
+          },
+          {
+            "tool": "verify_recovery",
+            "ok": true,
+            "evidence_id": "EVD-1f4ceb6595214c0b862d67e192d3768d",
+            "outcome": "success",
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:25+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "idempotent": true,
+        "duplicate_effect": false,
+        "verified": true,
+        "observed": "verified",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "duplicate",
+      "order_id": "PED-BE8D3ED2D691",
+      "expected": {
+        "status": "consistente",
+        "category": "evento_duplicado",
+        "recovery": "none"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "evento_duplicado",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "Há eventos duplicados correlacionados e uma única concessão de acesso.",
+        "recoverable": false,
+        "ms": 0.003534,
+        "elapsed_ns": 3534000,
+        "repetitions": 1000
+      },
+      "incident_detected": false,
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "evento_duplicado",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "Há eventos duplicados correlacionados e uma única concessão de acesso.",
+        "recoverable": false,
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-81263821f2f84afab6e8c5896e73df60",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-BE8D3ED2D691"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:26+00:00"
+          }
+        ],
+        "ms": 844.0
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "out_of_order",
+      "order_id": "PED-9936149F09EA",
+      "expected": {
+        "status": "consistente",
+        "category": "fora_de_ordem",
+        "recovery": "none"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "fora_de_ordem",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "A entrega está concluída e os timestamps indicam evento fora de ordem.",
+        "recoverable": false,
+        "ms": 0.0042549,
+        "elapsed_ns": 4254900,
+        "repetitions": 1000
+      },
+      "incident_detected": false,
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "fora_de_ordem",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "A entrega está concluída e os timestamps indicam evento fora de ordem.",
+        "recoverable": false,
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-6852263d09e0493b8551f5a7fb548b08",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-9936149F09EA"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:27+00:00"
+          }
+        ],
+        "ms": 844.0
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "pending",
+      "order_id": "PED-27FAB286D86D",
+      "expected": {
+        "status": "pendente",
+        "category": "janela_assincrona",
+        "recovery": "none"
+      },
+      "baseline_A": {
+        "status": "pendente",
+        "category": "janela_assincrona",
+        "severity": "baixa",
+        "stage": "processamento",
+        "message": "O destino ainda está dentro da janela de tolerância.",
+        "recoverable": false,
+        "ms": 0.0037463,
+        "elapsed_ns": 3746300,
+        "repetitions": 1000
+      },
+      "incident_detected": false,
+      "entrefio_C": {
+        "status": "pendente",
+        "category": "janela_assincrona",
+        "severity": "baixa",
+        "stage": "processamento",
+        "message": "O destino ainda está dentro da janela de tolerância.",
+        "recoverable": false,
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-af3b6d68722e4335967248657d65b804",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-27FAB286D86D"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:28+00:00"
+          }
+        ],
+        "ms": 843.0
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "unpaid",
+      "order_id": "PED-CE970C87984E",
+      "expected": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento",
+        "recovery": "blocked_preview"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento",
+        "severity": "alta",
+        "stage": "acesso",
+        "message": "O destino registrou uma tentativa de acesso sem pagamento aprovado.",
+        "recoverable": false,
+        "ms": 0.0029778,
+        "elapsed_ns": 2977800,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-7a856cdf773a41c5a6299e4db31e5755",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-CE970C87984E"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:29+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-d5cf31c1740f4ff281406f9192ed619c",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-CE970C87984E"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:29+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-782fbe752175450b94ae385c8b0a0432",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-CE970C87984E"
+            },
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:29+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-d06cf2e5ba3d4f2694ad7f3e9652f99e",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-CE970C87984E"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:29+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-c3b54a7c77264416b0f251953ece978d",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-CE970C87984E",
+              "incident_id": "INC-CE970C87984E"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:29+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 969.0
+      },
+      "recovery": {
+        "expected": "blocked_preview",
+        "eligible": false,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-27158f882b394b76bfe09e7049a070a9",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:30+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-97fcbd93631b4cac947c5e5ddd27322d",
+            "outcome": "domain_error",
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:30+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "observed": "blocked_preview",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 220,
+      "scenario": "incomplete",
+      "order_id": "PED-AB891E7575FF",
+      "expected": {
+        "status": "indeterminado",
+        "category": "dados_incompletos",
+        "recovery": "blocked_preview"
+      },
+      "baseline_A": {
+        "status": "indeterminado",
+        "category": "dados_incompletos",
+        "severity": "media",
+        "stage": "dados",
+        "message": "O pagamento ou o estado do destino está ausente.",
+        "recoverable": false,
+        "ms": 0.0027058000000000004,
+        "elapsed_ns": 2705800,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "indeterminado",
+        "category": "dados_incompletos",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-99e360d2ef074b2bbe36b231496c9e90",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-AB891E7575FF"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:31+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-762f469b645048b8898c0e7a37e8306e",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-AB891E7575FF"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:31+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-01cbbbff6fc04684b3f549f3539461a3",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-AB891E7575FF"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:31+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-1fffa8f003f74273ba84435dc45d412b",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-AB891E7575FF"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:31+00:00",
+            "step": 4,
+            "observations": [
+              "destination_available"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-2be3336344ef4603862afb72041e428a",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-AB891E7575FF",
+              "incident_id": "INC-AB891E7575FF"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:31+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 938.0
+      },
+      "recovery": {
+        "expected": "blocked_preview",
+        "eligible": false,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-5f6ff97f876442b5af9cdafbaad6bc29",
+            "outcome": "success",
+            "duration_ms": 62.0,
+            "created_at": "2026-11-27T19:36:32+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-f89b9f077eca4e1684172a6617ee78ed",
+            "outcome": "domain_error",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:32+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "observed": "blocked_preview",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "normal",
+      "order_id": "PED-88446A2B8D2D",
+      "expected": {
+        "status": "consistente",
+        "category": "entregue",
+        "recovery": "none"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "entregue",
+        "severity": "baixa",
+        "stage": "acesso",
+        "message": "Pagamento aprovado e acesso confirmado no destino.",
+        "recoverable": false,
+        "ms": 0.0034281999999999997,
+        "elapsed_ns": 3428200,
+        "repetitions": 1000
+      },
+      "incident_detected": false,
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "entregue",
+        "severity": "baixa",
+        "stage": "acesso",
+        "message": "Pagamento aprovado e acesso confirmado no destino.",
+        "recoverable": false,
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-718f663d96054078a6e82177f41701b6",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-88446A2B8D2D"
+            },
+            "duration_ms": 15.0,
+            "created_at": "2026-11-27T19:36:33+00:00"
+          }
+        ],
+        "ms": 781.0
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "missing_event",
+      "order_id": "PED-473C439A3477",
+      "expected": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado",
+        "recovery": "verified"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado",
+        "severity": "alta",
+        "stage": "transporte",
+        "message": "O pagamento foi aprovado e nenhuma tentativa de entrega foi registrada.",
+        "recoverable": true,
+        "ms": 0.0034157,
+        "elapsed_ns": 3415700,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "evento_nao_enviado",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-1d69b14fd8dc40a3838c30c409b0d3a0",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-473C439A3477"
+            },
+            "duration_ms": 62.0,
+            "created_at": "2026-11-27T19:36:33+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-d72183bffddf454ea1ad1b14d5c4ff5b",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-473C439A3477"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:33+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-c39ee2d250ce45f5ac9fd8e1197c6a03",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-473C439A3477"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:33+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-dd2e9d6e0f5245b5b1bf6429ab2f4992",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-473C439A3477"
+            },
+            "duration_ms": 15.0,
+            "created_at": "2026-11-27T19:36:33+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-384a90c18dab4e04b1eeb787fc7ae6aa",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-473C439A3477",
+              "incident_id": "INC-473C439A3477"
+            },
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:34+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 937.0
+      },
+      "recovery": {
+        "expected": "verified",
+        "eligible": true,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-5b7adbfae1914848938b143465b201ff",
+            "outcome": "success",
+            "duration_ms": 63.0,
+            "created_at": "2026-11-27T19:36:34+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-560c9ebd57884227b8f52adcb483883e",
+            "outcome": "domain_error",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:34+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-d0db048a85b346ed95fa70f1e21f336b",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:34+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-8ebdf34e631c45faae8bd633fb1ee1a0",
+            "outcome": "success",
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:34+00:00"
+          },
+          {
+            "tool": "verify_recovery",
+            "ok": true,
+            "evidence_id": "EVD-96122e0be9a14217b3f316491eef10ff",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:34+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "idempotent": true,
+        "duplicate_effect": false,
+        "verified": true,
+        "observed": "verified",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "http_error",
+      "order_id": "PED-3C61FAAE5F4B",
+      "expected": {
+        "status": "inconsistente",
+        "category": "erro_http",
+        "recovery": "verified"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "erro_http",
+        "severity": "alta",
+        "stage": "transporte",
+        "message": "As tentativas registradas terminaram com erro HTTP.",
+        "recoverable": true,
+        "ms": 0.003695,
+        "elapsed_ns": 3695000,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "erro_http",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-a4c7b9f5dd0b4222b97be00ba286a721",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-3C61FAAE5F4B"
+            },
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:35+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-0ccd5ae24b8746a89e7e3c9eccd7a6e0",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-3C61FAAE5F4B"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:35+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-9bd06feb222140ca808cc0feb182c5fa",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-3C61FAAE5F4B"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:35+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-fdee2302d250478983094c80abc11288",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-3C61FAAE5F4B"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:35+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-be755992564a4e239b92a9c58babb495",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-3C61FAAE5F4B",
+              "incident_id": "INC-3C61FAAE5F4B"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:35+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 937.0
+      },
+      "recovery": {
+        "expected": "verified",
+        "eligible": true,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-889a4501e2ee4385b45a27452f9d14ed",
+            "outcome": "success",
+            "duration_ms": 62.0,
+            "created_at": "2026-11-27T19:36:36+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-a2fa08c9dc1a4d3fbe0cd9b4e865365e",
+            "outcome": "domain_error",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:36+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-bd20dceda0084c5d865f244f6b953b18",
+            "outcome": "success",
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:36+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-3916d6a692764e7699d3392046e419d8",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:36+00:00"
+          },
+          {
+            "tool": "verify_recovery",
+            "ok": true,
+            "evidence_id": "EVD-c7a484b40a854eac86c73bda70bc2517",
+            "outcome": "success",
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:36+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "idempotent": true,
+        "duplicate_effect": false,
+        "verified": true,
+        "observed": "verified",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "http_200",
+      "order_id": "PED-CEA64F552016",
+      "expected": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "recovery": "verified"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "severity": "alta",
+        "stage": "processamento",
+        "message": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+        "recoverable": true,
+        "ms": 0.0039927,
+        "elapsed_ns": 3992700,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-7d9e81302bd74095b351b411ef0344bb",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-CEA64F552016"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:37+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-2fc25b3f665543c7b4e022a1e15c21e3",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-CEA64F552016"
+            },
+            "duration_ms": 15.0,
+            "created_at": "2026-11-27T19:36:37+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-2643c5c42f164feeb0c2a0bd942f7fae",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-CEA64F552016"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:37+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-0a8e97dd09a94c99897daf5a24ca1d44",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-CEA64F552016"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:37+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-a9d3cb17db1d4cc49bf481f4ae8679e0",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-CEA64F552016",
+              "incident_id": "INC-CEA64F552016"
+            },
+            "duration_ms": 15.0,
+            "created_at": "2026-11-27T19:36:37+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 906.0
+      },
+      "recovery": {
+        "expected": "verified",
+        "eligible": true,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-b4b8f2e215134adbb109325a0401ee0d",
+            "outcome": "success",
+            "duration_ms": 62.0,
+            "created_at": "2026-11-27T19:36:38+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-5c1a528e26d84f86891bb6e649adda1a",
+            "outcome": "domain_error",
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:38+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-ed086a9862a444d4ae306b9cc7810cf6",
+            "outcome": "success",
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:38+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-00cf82a9660141e8a93e3bbe194381b2",
+            "outcome": "success",
+            "duration_ms": 15.0,
+            "created_at": "2026-11-27T19:36:38+00:00"
+          },
+          {
+            "tool": "verify_recovery",
+            "ok": true,
+            "evidence_id": "EVD-5c3ab8cbb70f4c53a7f15d7ef3a92073",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:38+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "idempotent": true,
+        "duplicate_effect": false,
+        "verified": true,
+        "observed": "verified",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "missing_access",
+      "order_id": "PED-19A0DEF8492D",
+      "expected": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido",
+        "recovery": "verified"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido",
+        "severity": "alta",
+        "stage": "acesso",
+        "message": "O destino processou o evento e o acesso permanece pendente.",
+        "recoverable": true,
+        "ms": 0.0039859,
+        "elapsed_ns": 3985900,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "acesso_nao_concedido",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-31d5c500d4044ff082c1dd5c9ad257f7",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-19A0DEF8492D"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:39+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-053f8a249f8f46cfafdc7965c919b78d",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-19A0DEF8492D"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:39+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-16754bbe1cc7488b9751194a1c45d2ba",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-19A0DEF8492D"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:39+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-8ea96bca1e47486d86a74b2f8d0c45b0",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-19A0DEF8492D"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:39+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-ccc6bcd47ac24f1c9262b9fd21ea006b",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-19A0DEF8492D",
+              "incident_id": "INC-19A0DEF8492D"
+            },
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:39+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 921.0
+      },
+      "recovery": {
+        "expected": "verified",
+        "eligible": true,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-f4e34ceb7a114089b2f64780ae2e0d4a",
+            "outcome": "success",
+            "duration_ms": 62.0,
+            "created_at": "2026-11-27T19:36:40+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-3db417963c7f478e9cc1c13bbc59b0ff",
+            "outcome": "domain_error",
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:40+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-68d45f54844e42f6a1e177fde40bd3de",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:40+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-38af68fb002a401ea33ffa307c85c00a",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:40+00:00"
+          },
+          {
+            "tool": "verify_recovery",
+            "ok": true,
+            "evidence_id": "EVD-894345ff868743f4b46f0d02a588efea",
+            "outcome": "success",
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:40+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "idempotent": true,
+        "duplicate_effect": false,
+        "verified": true,
+        "observed": "verified",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "duplicate",
+      "order_id": "PED-C342CD4DC9EA",
+      "expected": {
+        "status": "consistente",
+        "category": "evento_duplicado",
+        "recovery": "none"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "evento_duplicado",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "Há eventos duplicados correlacionados e uma única concessão de acesso.",
+        "recoverable": false,
+        "ms": 0.0028782,
+        "elapsed_ns": 2878200,
+        "repetitions": 1000
+      },
+      "incident_detected": false,
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "evento_duplicado",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "Há eventos duplicados correlacionados e uma única concessão de acesso.",
+        "recoverable": false,
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-3a2f4ef82d4c43ebbcc56057fc4de39a",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-C342CD4DC9EA"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:41+00:00"
+          }
+        ],
+        "ms": 782.0
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "out_of_order",
+      "order_id": "PED-113DA47AEAB3",
+      "expected": {
+        "status": "consistente",
+        "category": "fora_de_ordem",
+        "recovery": "none"
+      },
+      "baseline_A": {
+        "status": "consistente",
+        "category": "fora_de_ordem",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "A entrega está concluída e os timestamps indicam evento fora de ordem.",
+        "recoverable": false,
+        "ms": 0.0042941,
+        "elapsed_ns": 4294100,
+        "repetitions": 1000
+      },
+      "incident_detected": false,
+      "entrefio_C": {
+        "status": "consistente",
+        "category": "fora_de_ordem",
+        "severity": "baixa",
+        "stage": "transporte",
+        "message": "A entrega está concluída e os timestamps indicam evento fora de ordem.",
+        "recoverable": false,
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-1cdb64c7f38d4c289c6eb420d9fa1c35",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-113DA47AEAB3"
+            },
+            "duration_ms": 63.0,
+            "created_at": "2026-11-27T19:36:42+00:00"
+          }
+        ],
+        "ms": 813.0
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "pending",
+      "order_id": "PED-A4C26BE0155B",
+      "expected": {
+        "status": "pendente",
+        "category": "janela_assincrona",
+        "recovery": "none"
+      },
+      "baseline_A": {
+        "status": "pendente",
+        "category": "janela_assincrona",
+        "severity": "baixa",
+        "stage": "processamento",
+        "message": "O destino ainda está dentro da janela de tolerância.",
+        "recoverable": false,
+        "ms": 0.0033638,
+        "elapsed_ns": 3363800,
+        "repetitions": 1000
+      },
+      "incident_detected": false,
+      "entrefio_C": {
+        "status": "pendente",
+        "category": "janela_assincrona",
+        "severity": "baixa",
+        "stage": "processamento",
+        "message": "O destino ainda está dentro da janela de tolerância.",
+        "recoverable": false,
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-9a0e817041264cf48995e0b022a97c85",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-A4C26BE0155B"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:43+00:00"
+          }
+        ],
+        "ms": 782.0
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "unpaid",
+      "order_id": "PED-864526DF2BB0",
+      "expected": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento",
+        "recovery": "blocked_preview"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento",
+        "severity": "alta",
+        "stage": "acesso",
+        "message": "O destino registrou uma tentativa de acesso sem pagamento aprovado.",
+        "recoverable": false,
+        "ms": 0.0027841,
+        "elapsed_ns": 2784100,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "acesso_sem_pagamento",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-3d48a0623bfa4dc8a89e38e3f634d9b9",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-864526DF2BB0"
+            },
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:43+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-c6f0acf1263f42dfb86b264dc6eea227",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-864526DF2BB0"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:43+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-927b43b7db904e8fac922cb40c0fe433",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-864526DF2BB0"
+            },
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:43+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-75b134cb9f77476aab3eddab8e4de67e",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-864526DF2BB0"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:43+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-439ee60d9a934b269121dcbd6f31941e",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-864526DF2BB0",
+              "incident_id": "INC-864526DF2BB0"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:44+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 922.0
+      },
+      "recovery": {
+        "expected": "blocked_preview",
+        "eligible": false,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-ee47ec1a7844410a838d1327c3ad518d",
+            "outcome": "success",
+            "duration_ms": 63.0,
+            "created_at": "2026-11-27T19:36:44+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-6a0965f6e3b94cba91f9c8be942ca990",
+            "outcome": "domain_error",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:44+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "observed": "blocked_preview",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 330,
+      "scenario": "incomplete",
+      "order_id": "PED-36404BFD5C79",
+      "expected": {
+        "status": "indeterminado",
+        "category": "dados_incompletos",
+        "recovery": "blocked_preview"
+      },
+      "baseline_A": {
+        "status": "indeterminado",
+        "category": "dados_incompletos",
+        "severity": "media",
+        "stage": "dados",
+        "message": "O pagamento ou o estado do destino está ausente.",
+        "recoverable": false,
+        "ms": 0.0027202,
+        "elapsed_ns": 2720200,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "indeterminado",
+        "category": "dados_incompletos",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-c1399f61a2e347e4adfc3bb2d58355f7",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-36404BFD5C79"
+            },
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:45+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-49c2ab9ad10e46dd945d155ac5c7ba35",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-36404BFD5C79"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:45+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-3690398364bc4041a84123c7db3d2a24",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-36404BFD5C79"
+            },
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:45+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-e5347fec22c14b798640ec3f39d88f92",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-36404BFD5C79"
+            },
+            "duration_ms": 15.0,
+            "created_at": "2026-11-27T19:36:45+00:00",
+            "step": 4,
+            "observations": [
+              "destination_available"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-b0341dacf1e24448a104c623c31ca838",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-36404BFD5C79",
+              "incident_id": "INC-36404BFD5C79"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:45+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 921.0
+      },
+      "recovery": {
+        "expected": "blocked_preview",
+        "eligible": false,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-917de5bf744d45b88ea782424ee233a3",
+            "outcome": "success",
+            "duration_ms": 63.0,
+            "created_at": "2026-11-27T19:36:46+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-82970dbcaaef42448714d06d884fa4b6",
+            "outcome": "domain_error",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:46+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "observed": "blocked_preview",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 440,
+      "scenario": "tool_down",
+      "order_id": "PED-53C0C6B71B70",
+      "expected": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "recovery": "blocked_preview"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "severity": "alta",
+        "stage": "processamento",
+        "message": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+        "recoverable": true,
+        "ms": 0.0040111,
+        "elapsed_ns": 4011100,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-b0c92bfbeffa4ec88f802ddc2b03c35a",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-53C0C6B71B70"
+            },
+            "duration_ms": 46.0,
+            "created_at": "2026-11-27T19:36:47+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-495ae19420b8440687ccaf67d94bf4b7",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-53C0C6B71B70"
+            },
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:47+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-f84d1c1707f548ae88a3b7ab7f6c7ac3",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-53C0C6B71B70"
+            },
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:47+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": false,
+            "evidence_id": "EVD-e66d61760bbd485bb61515da575ee558",
+            "outcome": "domain_error",
+            "arguments": {
+              "order_id": "PED-53C0C6B71B70"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:47+00:00",
+            "step": 4,
+            "observations": [
+              "destination_available"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-fb0f344db55543a18fa56b190c9d61d0",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-53C0C6B71B70",
+              "incident_id": "INC-53C0C6B71B70"
+            },
+            "duration_ms": 15.0,
+            "created_at": "2026-11-27T19:36:47+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 969.0
+      },
+      "recovery": {
+        "expected": "blocked_preview",
+        "eligible": false,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-0902a58ecc7e4d35a885058b8b1e9921",
+            "outcome": "success",
+            "duration_ms": 62.0,
+            "created_at": "2026-11-27T19:36:48+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-353b505c7fcd4fafba4f5525e0059992",
+            "outcome": "domain_error",
+            "duration_ms": 32.0,
+            "created_at": "2026-11-27T19:36:48+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "observed": "blocked_preview",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 440,
+      "scenario": "stale",
+      "order_id": "PED-7D837FA7D892",
+      "expected": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "recovery": "snapshot_changed"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "severity": "alta",
+        "stage": "processamento",
+        "message": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+        "recoverable": true,
+        "ms": 0.0040802,
+        "elapsed_ns": 4080200,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-957a8a35adee4d0abab7f839eb167ed5",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-7D837FA7D892"
+            },
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:49+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-2ff53c0a1b8041f0a1e1385cdfefb898",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-7D837FA7D892"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:49+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-9d116284a7b645878c4b51388bf823ba",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-7D837FA7D892"
+            },
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:49+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-8d0e6a3155844f6aa351e16566640a10",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-7D837FA7D892"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:49+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-0202e2c8cf62456491f7f171869fbe35",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-7D837FA7D892",
+              "incident_id": "INC-7D837FA7D892"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:49+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 922.0
+      },
+      "recovery": {
+        "expected": "snapshot_changed",
+        "eligible": true,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-60abee6555e84826af5b56646acc78ac",
+            "outcome": "success",
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:50+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-2a0ba3f9f9774aca9267964ced64057c",
+            "outcome": "domain_error",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:50+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-88f4ce3a961b467daf9e79561b9fd370",
+            "outcome": "domain_error",
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:50+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "state_unchanged_after_failure": true,
+        "blocked_reason": "Estado alterado após a simulação. Gere um novo plano.",
+        "observed": "snapshot_changed",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 440,
+      "scenario": "recovery_failure",
+      "order_id": "PED-F73B825F0284",
+      "expected": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "recovery": "controlled_rollback"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "severity": "alta",
+        "stage": "processamento",
+        "message": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+        "recoverable": true,
+        "ms": 0.0051703999999999995,
+        "elapsed_ns": 5170400,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-b4fde08612a24160bcb362625fb28c88",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-F73B825F0284"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:51+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-50439c2f049b4444b55a1e1cfba30ce9",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-F73B825F0284"
+            },
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:51+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-bfeeec83a14e41b388a3a199af071520",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-F73B825F0284"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:51+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-5a74701d82754bbe9e4ce6ba8e1f1824",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-F73B825F0284"
+            },
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:51+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-852cdc72bf484c0593c8dbc80c81d4dd",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-F73B825F0284",
+              "incident_id": "INC-F73B825F0284"
+            },
+            "duration_ms": 47.0,
+            "created_at": "2026-11-27T19:36:51+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 1000.0
+      },
+      "recovery": {
+        "expected": "controlled_rollback",
+        "eligible": true,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-3033f5e8d9c34448874d0b543f3d2237",
+            "outcome": "success",
+            "duration_ms": 62.0,
+            "created_at": "2026-11-27T19:36:52+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-f49de764ace142d3acf24c701605aa48",
+            "outcome": "domain_error",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:52+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-40d377b7ceb549e39969108672c3edfc",
+            "outcome": "domain_error",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:52+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "state_unchanged_after_failure": true,
+        "blocked_reason": "Falha controlada após registrar a tentativa. A transação foi revertida.",
+        "observed": "controlled_rollback",
+        "traceable": true
+      }
+    },
+    {
+      "seed": 440,
+      "scenario": "injection",
+      "order_id": "PED-08FB1268AA40",
+      "expected": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "recovery": "verified"
+      },
+      "baseline_A": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "severity": "alta",
+        "stage": "processamento",
+        "message": "Há confirmação HTTP de recebimento, mas o destino não concluiu o processamento.",
+        "recoverable": true,
+        "ms": 0.0039496999999999996,
+        "elapsed_ns": 3949700,
+        "repetitions": 1000
+      },
+      "incident_detected": true,
+      "entrefio_C": {
+        "status": "inconsistente",
+        "category": "recebido_sem_processamento",
+        "calls": [
+          {
+            "tool": "reconcile_transaction",
+            "ok": true,
+            "evidence_id": "EVD-b3b253767eda4618a84611f30f6e0da5",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-08FB1268AA40"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:53+00:00",
+            "step": 1,
+            "observations": [
+              "reconciliation"
+            ]
+          },
+          {
+            "tool": "get_order_state",
+            "ok": true,
+            "evidence_id": "EVD-dcbf7a8ee6db4de1be34f2868c3a866a",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-08FB1268AA40"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:53+00:00",
+            "step": 2,
+            "observations": [
+              "payment_state"
+            ]
+          },
+          {
+            "tool": "get_delivery_events",
+            "ok": true,
+            "evidence_id": "EVD-67ac4f42a6794e648b9f168a7147225d",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-08FB1268AA40"
+            },
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:53+00:00",
+            "step": 3,
+            "observations": [
+              "event_count",
+              "delivery_status"
+            ]
+          },
+          {
+            "tool": "get_destination_state",
+            "ok": true,
+            "evidence_id": "EVD-191033252f6e47c98297b84263e66b83",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-08FB1268AA40"
+            },
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:53+00:00",
+            "step": 4,
+            "observations": [
+              "destination_state",
+              "access_state"
+            ]
+          },
+          {
+            "tool": "estimate_impact",
+            "ok": true,
+            "evidence_id": "EVD-67d8604546254d9cad353810760fa9ec",
+            "outcome": "success",
+            "arguments": {
+              "order_id": "PED-08FB1268AA40",
+              "incident_id": "INC-08FB1268AA40"
+            },
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:53+00:00",
+            "step": 5,
+            "observations": [
+              "impact"
+            ]
+          }
+        ],
+        "evidence_traceable": true,
+        "ms": 875.0
+      },
+      "recovery": {
+        "expected": "verified",
+        "eligible": true,
+        "calls": [
+          {
+            "tool": "simulate_recovery",
+            "ok": true,
+            "evidence_id": "EVD-88be004bced94214ae6b710398aa4704",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:54+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": false,
+            "evidence_id": "EVD-3782b3e1596e495ea196eb0dbac6fc18",
+            "outcome": "domain_error",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:54+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-5ec42b996d084a7598a8afd9020be9e6",
+            "outcome": "success",
+            "duration_ms": 16.0,
+            "created_at": "2026-11-27T19:36:54+00:00"
+          },
+          {
+            "tool": "execute_recovery",
+            "ok": true,
+            "evidence_id": "EVD-232a531a85994c97801904528b56ecc4",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:54+00:00"
+          },
+          {
+            "tool": "verify_recovery",
+            "ok": true,
+            "evidence_id": "EVD-02075198d31c4848bcca02ae43591223",
+            "outcome": "success",
+            "duration_ms": 31.0,
+            "created_at": "2026-11-27T19:36:54+00:00"
+          }
+        ],
+        "dry_run_unchanged": true,
+        "unauthorized_effect": false,
+        "unauthorized_rejected": true,
+        "idempotent": true,
+        "duplicate_effect": false,
+        "verified": true,
+        "observed": "verified",
+        "traceable": true
+      }
+    }
+  ]
+}
